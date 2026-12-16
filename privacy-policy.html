@@ -29,7 +29,7 @@
     <ul>
       <li><strong>Microphone and phone state:</strong> Used to capture call audio and, when enabled, detect call state and open captions.</li>
       <li><strong>Contacts (<code>READ_CONTACTS</code>):</strong> Optional. Used only on your device to look up selected contact names and phone numbers when dialing. Contact data is never uploaded or shared.</li>
-      <li><strong>Accessibility service:</strong> Used to keep the transcription service active in the background and bring the caption screen to the foreground during calls. It does not read or store the content of other apps.</li>
+      <li><strong>Accessibility service:</strong> An aid for deaf and hard-of-hearing users. During a phone call it keeps the transcription service active, starts microphone audio capture for live captions (the audio is used only for transcription as described above) and opens the caption screen once at the start of the call. It does not read or store screen content or the content of other apps.</li>
       <li><strong>Local settings:</strong> Your API key and preferences are stored locally on your device until you delete them or uninstall the App. Captions are held in app memory for the active session; the App does not provide persistent transcript history.</li>
     </ul>
 
@@ -64,7 +64,7 @@
     <ul>
       <li><strong>Mikrofon a stav telefonu:</strong> Používají se k zachycení zvuku hovoru a při zapnutí také ke zjištění stavu hovoru a otevření titulků.</li>
       <li><strong>Kontakty (<code>READ_CONTACTS</code>):</strong> Volitelné oprávnění. Používá se pouze v zařízení k vyhledání jmen a telefonních čísel vybraných kontaktů při vytáčení. Kontakty se nikdy neodesílají ani nesdílejí.</li>
-      <li><strong>Služba Zpřístupnění:</strong> Slouží k udržení služby přepisu na pozadí a zobrazení obrazovky s titulky během hovoru. Nečte ani neukládá obsah jiných aplikací.</li>
+      <li><strong>Služba Zpřístupnění:</strong> Pomůcka pro neslyšící a nedoslýchavé. Během telefonního hovoru udržuje službu přepisu aktivní, spouští zachytávání zvuku z mikrofonu pro živé titulky (zvuk se používá jen k přepisu popsanému výše) a na začátku hovoru jednou otevře obrazovku s titulky. Nečte ani neukládá obsah obrazovky ani jiných aplikací.</li>
       <li><strong>Místní nastavení:</strong> API klíč a předvolby se ukládají pouze v zařízení, dokud je nesmažete nebo aplikaci neodinstalujete. Titulky zůstávají v paměti aplikace během aktivní relace; aplikace neposkytuje trvalou historii přepisů.</li>
     </ul>
 
@@ -99,7 +99,7 @@
     <ul>
       <li><strong>麦克风和电话状态：</strong>用于采集通话音频；启用后，也用于检测通话状态并打开字幕。</li>
       <li><strong>联系人（<code>READ_CONTACTS</code>）：</strong>可选权限。仅在您的设备上查找所选联系人的姓名和电话号码以便拨号。联系人绝不会被上传或分享。</li>
-      <li><strong>无障碍服务：</strong>用于在后台保持转写服务运行，并在通话期间将字幕界面显示在前台。它不会读取或存储其他应用的内容。</li>
+      <li><strong>无障碍服务：</strong>为听障人士提供的辅助功能。在电话通话期间保持转写服务运行，启动麦克风音频采集以生成实时字幕（音频仅用于上述转写），并在通话开始时打开一次字幕界面。它不会读取或存储屏幕内容或其他应用的内容。</li>
       <li><strong>本地设置：</strong>API 密钥和偏好设置仅保存在您的设备上，直到您删除它们或卸载本应用。字幕仅在当前会话期间保存在应用内存中；本应用不提供持久化的转写历史记录。</li>
     </ul>
 
