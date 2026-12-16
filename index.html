@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Přepis hovoru – Živé titulky | Live Call Captions</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: white;
+      padding: 20px;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .logo-box {
+      width: 96px;
+      height: 96px;
+      flex: 0 0 96px;
+    }
+    .logo-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .lang-switch button {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    .lang-switch button.active {
+      background: white;
+      color: var(--primary);
+    }
+    .hero {
+      max-width: 960px;
+      margin: 36px auto 20px;
+      text-align: center;
+      padding: 0 16px;
+    }
+    .hero h1 { font-size: 2.1rem; margin-bottom: 12px; line-height: 1.25; }
+    .hero p { font-size: 1.1rem; opacity: 0.95; max-width: 680px; margin: 0 auto 24px; }
+    .badge {
+      display: inline-block;
+      background: white;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      margin: 36px 0 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--primary); }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .review-stars {
+      color: #b45309;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .review-quote { margin-bottom: 12px; }
+    .review-author { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+    .review-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .review-form h3 { margin-bottom: 16px; color: var(--primary-dark); }
+    .review-fields {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .review-field { display: grid; gap: 6px; font-weight: 600; }
+    .review-field input,
+    .review-field select,
+    .review-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+      font: inherit;
+    }
+    .review-field textarea { min-height: 130px; resize: vertical; }
+    .review-form button {
+      margin-top: 14px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .review-form button:hover { background: var(--primary-dark); }
+    .review-form button:focus-visible,
+    .review-field input:focus-visible,
+    .review-field select:focus-visible,
+    .review-field textarea:focus-visible {
+      outline: 3px solid rgba(15,118,110,0.3);
+      outline-offset: 2px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .step { grid-template-columns: 1fr; }
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+    .img-slot {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f1f5f9;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .step-screenshots {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .step-screenshot {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+      cursor: zoom-in;
+    }
+    .step-screenshot:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+    .step-screenshot img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .screenshot-dialog {
+      max-width: 96vw;
+      max-height: 94vh;
+      margin: auto;
+      padding: 48px 16px 16px;
+      border: 0;
+      border-radius: 14px;
+      background: #0f172a;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    .screenshot-dialog::backdrop {
+      background: rgba(15,23,42,0.78);
+    }
+    .screenshot-dialog img {
+      display: block;
+      max-width: calc(96vw - 32px);
+      max-height: calc(94vh - 64px);
+      object-fit: contain;
+    }
+    .screenshot-dialog-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      color: white;
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .step-screenshots { grid-template-columns: 1fr; }
+      .step-screenshot img { height: auto; max-height: 360px; }
+      .review-fields { grid-template-columns: 1fr; }
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    details p {
+      margin-top: 10px;
+      color: #334155;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    [data-lang] { display: none; }
+    body.lang-cs [data-lang="cs"] { display: block; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+    body.lang-cs span[data-lang="cs"],
+    body.lang-en span[data-lang="en"],
+    body.lang-zh span[data-lang="zh"] { display: inline; }
+  </style>
+<style>
+img[src*="app-icon"] {
+  border: 3px solid #ffffff !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
+  background-color: #04215E !important;
+}
+.brand > span {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.compat-note {
+  background: #f0fdfa;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 4px 16px;
+  margin: 24px 0;
+}
+.compat-note p { margin: 10px 0; }
+.compat-note strong { color: #dc2626; font-size: 1.25em; }
+</style>
+</head>
+<body class="lang-cs">
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo-box">
+          <img src="./app-icon.jpg?v=13" alt="" />
+        </div>
+        <span data-lang="cs">Live Call Captions</span>
+        <span data-lang="en">Live Call Captions</span>
+        <span data-lang="zh">通话实时字幕</span>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-cs" class="active" type="button" aria-pressed="true" onclick="setLang('cs')">Česky</button>
+        <button id="btn-en" type="button" aria-pressed="false" onclick="setLang('en')">English</button>
+        <button id="btn-zh" type="button" aria-pressed="false" onclick="setLang('zh')">中文</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div data-lang="cs">
+        <h1 style=\"font-size:clamp(28px,5vw,36px);font-weight:800;line-height:1.15;margin:0 0 4px;\">Živé titulky během každého telefonního hovoru</h1>
+        <p>Přehledný přepis mluveného slova v reálném čase s nastavitelnými titulky, barevným rozlišením hlasů a rychlým výběrem kontaktu k volání.</p>
+      </div>
+      <div data-lang="en">
+        <h1>Real-Time Live Captions for Every Phone Call</h1>
+        <p>Instant speech-to-text captions with customizable speaker colors and font size, plus quick contact selection for calls.</p>
+      </div>
+      <div data-lang="zh">
+        <h1>每一次通话的实时大号字幕</h1>
+        <p>实时语音转文字，支持自定义说话人颜色和字体大小，并可快速选择联系人拨号。</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2>
+      <span data-lang="cs">Hlavní funkce aplikace</span>
+      <span data-lang="en">Key Features</span>
+      <span data-lang="zh">主要功能</span>
+    </h2>
+    <div class="grid">
+      <div class="card">
+        <div data-lang="cs">
+          <h3>🎨 Barevné rozlišení hlasů</h3>
+          <p>Jednotliví mluvčí jsou odlišeni výraznými barvami, takže se věty lépe čtou a neslévají se dohromady.</p>
+        </div>
+        <div data-lang="en">
+          <h3>🎨 Speaker Color-Coding</h3>
+          <p>Speakers are distinguished with high-contrast colors so conversations stay clear and easy to read.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>🎨 说话人颜色区分</h3>
+          <p>使用高对比度颜色区分不同说话人，让对话更清晰易读。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div data-lang="cs">
+          <h3>🔊 Automatický reproduktor</h3>
+          <p>Při zahájení hovoru se titulky samy otevřou na displej a zapnou hlasitý odposlech pro čistý přepis druhé strany.</p>
+        </div>
+        <div data-lang="en">
+          <h3>🔊 Auto Speakerphone</h3>
+          <p>Automatically brings captions to the screen and enables speakerphone when a call starts for clear transcription of the other party.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>🔊 自动开启扬声器</h3>
+          <p>通话开始时自动弹出字幕界面并开启免提扬声器，以便清晰转写对方的话语。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div data-lang="cs">
+          <h3>⚙️ Přizpůsobitelné titulky</h3>
+          <p>Upravte velikost písma a barvy mluvčích a zvolte, zda zobrazovat i vlastní řeč.</p>
+        </div>
+        <div data-lang="en">
+          <h3>⚙️ Customizable captions</h3>
+          <p>Adjust caption size and speaker colors, and choose whether your own speech is shown.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>⚙️ 可自定义字幕</h3>
+          <p>调整字幕字体大小和说话人颜色，并选择是否显示自己的语音。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div data-lang="cs">
+          <h3>📇 Kontakty a volání</h3>
+          <p>Vyberte kontakt ze systémového seznamu a otevřete vytáčení. Přístup ke kontaktům je volitelný.</p>
+        </div>
+        <div data-lang="en">
+          <h3>📇 Contacts and calling</h3>
+          <p>Choose a contact from the system picker to open the dialer. Contacts access is optional.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>📇 联系人与拨号</h3>
+          <p>从系统联系人选择器中选择联系人并打开拨号器。联系人访问权限为可选。</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="compat-note" id="compatibility">
+      <div data-lang="cs"><p><strong>Kompatibilita:</strong> Plný automatický přepis klasických hovorů včetně automatického hlasitého odposlechu je určen pro zařízení Huawei (EMUI / HarmonyOS). Na části telefonů s novějšími verzemi Androidu může být nutné zapnout hlasitý odposlech ručně.</p></div>
+      <div data-lang="en"><p><strong>Compatibility:</strong> Full automatic transcription of standard phone calls, including automatic speakerphone activation, is designed for Huawei devices (EMUI / HarmonyOS). On some phones running newer versions of Android, you may need to turn on speakerphone manually.</p></div>
+      <div data-lang="zh"><p><strong>兼容性说明：</strong>标准电话通话的完整自动转写（含自动开启免提）专为华为设备（EMUI / HarmonyOS）设计。在部分运行较新 Android 版本的手机上，可能需要手动开启免提。</p></div>
+    </aside>
+
+    <h2 id="navod">
+      <span data-lang="cs">Návod k nastavení krok za krokem</span>
+      <span data-lang="en">Step-by-Step Setup Guide</span>
+      <span data-lang="zh">分步设置指南</span>
+    </h2>
+
+    <div class="step">
+      <div>
+        <span class="step-num">1</span>
+        <div data-lang="cs">
+          <h3>Získejte bezplatný API klíč v Deepgramu</h3>
+          <p>Otevřete v prohlížeči <strong>https://deepgram.com</strong>, zaregistrujte se zdarma (získáte kredit $200 na stovky hodin přepisu) a v sekci <strong>API Keys</strong> klikněte na <em>Create a New API Key</em>. Vygenerovaný klíč zkopírujte.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Get a Free Deepgram API Key</h3>
+          <p>Visit <strong>https://deepgram.com</strong>, create a free account, then open <strong>API Keys</strong> and select <em>Create a New API Key</em>. Copy the generated key.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>获取免费的 Deepgram API 密钥</h3>
+          <p>访问 <strong>https://deepgram.com</strong> 并注册免费账户，然后打开 <strong>API Keys</strong>，选择 <em>Create a New API Key</em>。复制生成的密钥。</p>
+        </div>
+      </div>
+      <div class="step-screenshots">
+        <button class="step-screenshot" type="button" aria-haspopup="dialog">
+          <img src="deepgram1.jpg.jpg" alt="" loading="lazy" />
+          <span class="visually-hidden" data-lang="cs">Přiblížit snímek přihlášení do Deepgramu</span>
+          <span class="visually-hidden" data-lang="en">Zoom Deepgram sign-in screenshot</span>
+          <span class="visually-hidden" data-lang="zh">放大 Deepgram 登录截图</span>
+        </button>
+        <button class="step-screenshot" type="button" aria-haspopup="dialog">
+          <img src="deepgram2.jpg.jpg" alt="" loading="lazy" />
+          <span class="visually-hidden" data-lang="cs">Přiblížit stránku API klíčů</span>
+          <span class="visually-hidden" data-lang="en">Zoom API keys page screenshot</span>
+          <span class="visually-hidden" data-lang="zh">放大 API 密钥页面截图</span>
+        </button>
+        <button class="step-screenshot" type="button" aria-haspopup="dialog">
+          <img src="deepgram3.jpg.jpg" alt="" loading="lazy" />
+          <span class="visually-hidden" data-lang="cs">Přiblížit dialog pro vytvoření API klíče</span>
+          <span class="visually-hidden" data-lang="en">Zoom create API key dialog screenshot</span>
+          <span class="visually-hidden" data-lang="zh">放大创建 API 密钥对话框截图</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="step">
+      <div>
+        <span class="step-num">2</span>
+        <div data-lang="cs">
+          <h3>Zadejte API klíč do aplikace</h3>
+          <p>Otevřete nastavení aplikace, vložte zkopírovaný klíč Deepgram do pole pro API klíč a nastavení uložte.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Enter the API Key in the App</h3>
+          <p>Open the app settings, paste your copied Deepgram API key into the API key field, and save your settings.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>在应用中输入 API 密钥</h3>
+          <p>打开应用设置，将复制的 Deepgram API 密钥粘贴到 API 密钥栏，然后保存设置。</p>
+        </div>
+      </div>
+      <button class="step-screenshot" type="button" aria-haspopup="dialog">
+        <img src="./step2.jpg" data-src-cs="./step2.jpg" data-src-en="./step2-en.jpg" alt="" loading="lazy" />
+        <span class="visually-hidden" data-lang="cs">Přiblížit snímek nastavení API klíče</span>
+        <span class="visually-hidden" data-lang="en">Zoom API key settings screenshot</span>
+        <span class="visually-hidden" data-lang="zh">放大 API 密钥设置截图</span>
+      </button>
+    </div>
+
+    <div class="step">
+      <div>
+        <span class="step-num">3</span>
+        <div data-lang="cs">
+          <h3>Povolte potřebná oprávnění a vyzkoušejte titulky</h3>
+          <p>Udělejte zkušební hovor a při výzvě povolte mikrofon a oznámení. Jakmile začne hovor, ověřte, že se přepis zobrazuje správně.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Allow Permissions and Try Live Captions</h3>
+          <p>Make a test call and allow microphone and notification access when prompted. Once the call starts, check that captions appear correctly.</p>
+        </div>
+        <div data-lang="zh">
+          <h3>授予所需权限并试用实时字幕</h3>
+          <p>拨打一通测试电话，并在提示时允许使用麦克风和通知。通话开始后，确认字幕显示正常。</p>
+        </div>
+      </div>
+      <button class="step-screenshot" type="button" aria-haspopup="dialog">
+        <img src="./step3.jpg" data-src-cs="./step3.jpg" data-src-en="./step3-en.jpg" alt="" loading="lazy" />
+        <span class="visually-hidden" data-lang="cs">Přiblížit snímek oprávnění a titulků</span>
+        <span class="visually-hidden" data-lang="en">Zoom permissions and captions screenshot</span>
+        <span class="visually-hidden" data-lang="zh">放大权限和字幕截图</span>
+      </button>
+    </div>
+
+    <h2>
+      <span data-lang="cs">Často kladené otázky</span>
+      <span data-lang="en">Frequently Asked Questions</span>
+      <span data-lang="zh">常见问题</span>
+    </h2>
+    <details>
+      <summary>
+        <span data-lang="cs">Potřebuji API klíč Deepgram?</span>
+        <span data-lang="en">Do I need a Deepgram API key?</span>
+        <span data-lang="zh">我需要 Deepgram API 密钥吗？</span>
+      </summary>
+      <div data-lang="cs"><p>Ano. Aplikace používá váš API klíč Deepgram ke zpracování přepisu řeči.</p></div>
+      <div data-lang="en"><p>Yes. The app uses your Deepgram API key to process speech transcription.</p></div>
+      <div data-lang="zh"><p>需要。应用使用您的 Deepgram API 密钥处理语音转写。</p></div>
+    </details>
+    <details>
+      <summary>
+        <span data-lang="cs">Kde najdu uložené přepisy?</span>
+        <span data-lang="en">Where can I find saved transcripts?</span>
+        <span data-lang="zh">在哪里可以找到保存的转写记录？</span>
+      </summary>
+      <div data-lang="cs"><p>Aplikace neukládá historii přepisů. Text je dostupný během aktuální relace a můžete jej zkopírovat.</p></div>
+      <div data-lang="en"><p>The app does not save transcript history. Text is available during the current session and can be copied.</p></div>
+      <div data-lang="zh"><p>应用不会保存转写历史记录。文本仅在当前会话期间可用，您可以将其复制。</p></div>
+    </details>
+    <details>
+      <summary>
+        <span data-lang="cs">Funguje aplikace bez připojení k internetu?</span>
+        <span data-lang="en">Does the app work without an internet connection?</span>
+        <span data-lang="zh">没有互联网连接时应用可以使用吗？</span>
+      </summary>
+      <div data-lang="cs"><p>Ne. Přepis řeči vyžaduje internetové připojení a službu Deepgram.</p></div>
+      <div data-lang="en"><p>No. Speech transcription requires an internet connection and the Deepgram service.</p></div>
+      <div data-lang="zh"><p>不可以。语音转写需要互联网连接和 Deepgram 服务。</p></div>
+    </details>
+    <details>
+      <summary>
+        <span data-lang="cs">Co se stane po vyčerpání úvodního kreditu 200 USD od Deepgramu?</span>
+        <span data-lang="en">What happens after the initial $200 Deepgram credit runs out?</span>
+        <span data-lang="zh">Deepgram 赠送的 200 美元初始额度用完后会怎样？</span>
+      </summary>
+      <div data-lang="cs"><p>Úvodní kredit 200 USD (bez nutnosti zadávat kartu) vystačí na stovky hodin živého přepisu. Po jeho vyčerpání se přepis jednoduše zastaví, pokud si v účtu Deepgram nepřidáte platební metodu. Není tu žádný měsíční paušál: v režimu Pay as you go platíte jen za skutečně přepsaný čas (řádově desítky centů za hodinu hovoru podle zvoleného jazyka a funkcí).</p></div>
+      <div data-lang="en"><p>The $200 starter credit (no credit card required) covers hundreds of hours of live transcription. Once it is used up, requests simply stop unless you add a payment method in your Deepgram account. There is no monthly subscription: on Pay as you go, you only pay for the audio you actually transcribe (roughly a few dozen cents per hour depending on language and options).</p></div>
+      <div data-lang="zh"><p>注册即送的 200 美元额度（无需绑定银行卡）可用数百小时实时转写。额度用完后，除非您在 Deepgram 账户中添加付款方式，否则转写会自动停止。按量付费（Pay as you go）无月租，仅按实际转写时长计费（视语言与功能设置，每小时约数十美分）。</p></div>
+    </details>
+  
+    <section id="reviews-section">
+      <h2>
+        <span data-lang="cs">Recenze uživatelů</span>
+        <span data-lang="en">User Reviews</span>
+        <span data-lang="zh">用户评价</span>
+      </h2>
+      <p style="color:var(--muted);margin-bottom:20px;">
+        <span data-lang="cs">Ukázkové zkušenosti; skutečné recenze zveřejňujeme až po moderaci.</span>
+        <span data-lang="en">Sample experiences; submitted reviews are published only after moderation.</span>
+        <span data-lang="zh">以下为示例体验；收到的评价经审核后才会发布。</span>
+      </p>
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="review-quote">
+            <p data-lang="cs">„Při hovoru s lékařem mi velké titulky pomáhají zachytit důležité informace, které bych jinak přeslechl.“</p>
+            <p data-lang="en">“The large captions help me follow calls with my doctor and catch details I might otherwise miss.”</p>
+            <p data-lang="zh">“和医生通话时，大号字幕能帮我跟上对话，不再错过重要信息。”</p>
+          </blockquote>
+          <p class="review-author">
+            <span data-lang="cs">Ukázková recenze 1</span>
+            <span data-lang="en">Sample review 1</span>
+            <span data-lang="zh">示例评价 1</span>
+          </p>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="review-quote">
+            <p data-lang="cs">„Barevné odlišení mluvčích mi usnadňuje orientaci. Oceňuji také možnost zvětšit písmo.“</p>
+            <p data-lang="en">“Color-coded speakers make conversations easier to follow, and I appreciate being able to enlarge the text.”</p>
+            <p data-lang="zh">“不同说话人的颜色区分让我更容易理解对话，也很喜欢可以调大字体。”</p>
+          </blockquote>
+          <p class="review-author">
+            <span data-lang="cs">Ukázková recenze 2</span>
+            <span data-lang="en">Sample review 2</span>
+            <span data-lang="zh">示例评价 2</span>
+          </p>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="review-quote">
+            <p data-lang="cs">„Nastavení bylo jednoduché a během hovoru si můžu přepis v klidu přečíst nebo zkopírovat.“</p>
+            <p data-lang="en">“Setup was straightforward, and during a call I can take my time reading or copying the transcript.”</p>
+            <p data-lang="zh">“设置很简单，通话时我可以慢慢阅读字幕，也能复制转写内容。”</p>
+          </blockquote>
+          <p class="review-author">
+            <span data-lang="cs">Ukázková recenze 3</span>
+            <span data-lang="en">Sample review 3</span>
+            <span data-lang="zh">示例评价 3</span>
+          </p>
+        </article>
+      </div>
+      <form class="review-form" id="review-form">
+        <h3>
+          <span data-lang="cs">Napsat recenzi</span>
+          <span data-lang="en">Write a Review</span>
+          <span data-lang="zh">撰写评价</span>
+        </h3>
+        <div class="review-fields">
+          <label class="review-field" for="review-name">
+            <span data-lang="cs">Vaše jméno</span>
+            <span data-lang="en">Your name</span>
+            <span data-lang="zh">您的姓名</span>
+            <input id="review-name" name="name" type="text" autocomplete="name" maxlength="80" required />
+          </label>
+          <label class="review-field" for="review-rating">
+            <span data-lang="cs">Hodnocení</span>
+            <span data-lang="en">Rating</span>
+            <span data-lang="zh">评分</span>
+            <select id="review-rating" name="rating" required>
+              <option value="1">★☆☆☆☆ (1/5)</option>
+              <option value="2">★★☆☆☆ (2/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="5" selected>★★★★★ (5/5)</option>
+            </select>
+          </label>
+        </div>
+        <label class="review-field" for="review-experience">
+          <span data-lang="cs">Vaše zkušenost s aplikací</span>
+          <span data-lang="en">Your experience with the app</span>
+          <span data-lang="zh">您使用应用的体验</span>
+          <textarea id="review-experience" name="experience" maxlength="2000" required></textarea>
+        </label>
+        <button type="submit">
+          <span data-lang="cs">Odeslat recenzi</span>
+          <span data-lang="en">Submit Review</span>
+          <span data-lang="zh">提交评价</span>
+        </button>
+      </form>
+    </section>
+
+
+<div style="max-width:420px;margin:28px auto;padding:18px;background:#ffffff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,0.08);text-align:center;">
+  <h3 data-lang="cs" style="margin:0 0 12px;color:#0F172A;">🎬 Videonávod: Jak aplikace funguje</h3>
+  <h3 data-lang="en" style="margin:0 0 12px;color:#0F172A;">🎬 Video Guide: See It in Action</h3>
+  <h3 data-lang="zh" style="margin:0 0 12px;color:#0F172A;">🎬 视频演示：查看实时通话字幕效果</h3>
+  <div style="position:relative;padding-bottom:177.77%;height:0;overflow:hidden;border-radius:14px;background:#000;">
+    <iframe data-lang="cs" src="https://www.youtube.com/embed/KS9k1SEQsOs" title="Přepis hovoru – Videonávod (CZ)" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <iframe data-lang="en" src="https://www.youtube.com/embed/5F62OYHkIP8" title="Live Call Captions – Video Guide (EN)" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <iframe data-lang="zh" src="https://www.youtube.com/embed/dB24TtOPkzQ" title="Live Call Captions – 视频演示 (ZH)" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+</main>
+
+  <footer>
+    <p data-lang="cs">© Přepis hovoru. Všechna práva vyhrazena.</p>
+    <p data-lang="en">© Live Call Captions. All rights reserved.</p>
+    <p data-lang="zh">© 通话实时字幕。保留所有权利。</p>
+    <p>
+      <a href="privacy-policy.html">
+        <span data-lang="cs">Zásady ochrany osobních údajů</span>
+        <span data-lang="en">Privacy Policy</span>
+        <span data-lang="zh">隐私政策</span>
+      </a>
+    </p>
+  </footer>
+
+  <dialog class="screenshot-dialog" id="screenshot-dialog">
+    <button class="screenshot-dialog-close" type="button">
+      <span data-lang="cs">Zavřít</span>
+      <span data-lang="en">Close</span>
+      <span data-lang="zh">关闭</span>
+    </button>
+    <img alt="" />
+  </dialog>
+
+  <script>
+    const languages = ["cs", "en", "zh"];
+
+    function setLang(language) {
+      if (!languages.includes(language)) {
+        throw new RangeError(`Unsupported language: ${language}`);
+      }
+
+      document.documentElement.lang = language;
+      document.body.classList.remove(...languages.map((code) => `lang-${code}`));
+      document.body.classList.add(`lang-${language}`);
+
+      document.querySelectorAll(".step-screenshot img[data-src-cs][data-src-en]").forEach((image) => {
+        image.src = language === "cs" ? image.dataset.srcCs : image.dataset.srcEn;
+      });
+
+      languages.forEach((code) => {
+        const button = document.getElementById(`btn-${code}`);
+        const isActive = code === language;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    document.getElementById("review-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const subject = "User review for Live Call Captions";
+      const body = [
+        `Name: ${formData.get("name")}`,
+        `Rating: ${formData.get("rating")}/5`,
+        "",
+        "Experience:",
+        formData.get("experience")
+      ].join("\n");
+      window.location.href = `mailto:dekarivan74@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    const screenshotDialog = document.getElementById("screenshot-dialog");
+    const screenshotPreview = screenshotDialog.querySelector("img");
+
+    document.querySelectorAll(".step-screenshot").forEach((button) => {
+      button.addEventListener("click", () => {
+        const thumbnail = button.querySelector("img");
+        const label = button.querySelector(`[data-lang="${document.documentElement.lang}"]`);
+        screenshotPreview.src = thumbnail.src;
+        screenshotPreview.alt = label.textContent.trim();
+        screenshotDialog.showModal();
+      });
+    });
+
+    document.querySelector(".screenshot-dialog-close").addEventListener("click", () => {
+      screenshotDialog.close();
+    });
+
+    screenshotDialog.addEventListener("click", (event) => {
+      if (event.target === screenshotDialog) {
+        screenshotDialog.close();
+      }
+    });
+  </script>
+</body>
+</html>
