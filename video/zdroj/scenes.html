@@ -1,0 +1,255 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#01133b;font-family:Inter,"Noto Sans",sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:radial-gradient(1400px 900px at 85% -5%,#1d4ed8 0%,transparent 60%),linear-gradient(180deg,#022877 0%,#01133b 100%)}
+.layer{position:absolute;inset:0;opacity:0}
+/* caption card */
+#cap{position:absolute;left:60px;right:60px;top:90px;min-height:250px;padding:34px 40px;border-radius:36px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+#cap .k{display:inline-block;font-weight:800;font-size:30px;letter-spacing:.12em;color:#34d399;text-transform:uppercase;margin-bottom:12px}
+#cap .t{font-weight:800;font-size:56px;line-height:1.15;letter-spacing:-.01em}
+#cap .s{font-weight:500;font-size:36px;line-height:1.35;color:#cbd5e1;margin-top:14px}
+#dots{position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+#dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25)}
+#dots i.on{background:#fff;width:44px;border-radius:8px}
+/* phone */
+#phone{position:absolute;left:50%;top:420px;width:700px;height:1360px;margin-left:-350px;border-radius:72px;background:#0b1220;border:14px solid #05080f;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.08);overflow:hidden}
+.scr{position:absolute;inset:0;opacity:0;font-family:Roboto,Inter,sans-serif}
+.sb{display:flex;justify-content:space-between;padding:22px 40px 8px;font-size:24px;color:#94a3b8;font-weight:600}
+/* main app */
+.top{display:flex;align-items:center;gap:18px;padding:14px 28px 18px}
+.top img{width:72px;height:72px;border-radius:18px}
+.top .n{font-weight:700;font-size:36px;color:#e2e8f0}
+.top .b{display:inline-block;margin-top:4px;background:#422006;color:#fbbf24;font-weight:800;font-size:17px;padding:4px 12px;border-radius:8px;letter-spacing:.05em}
+.top .ib{margin-left:auto;display:flex;gap:14px}
+.top .ib span{width:64px;height:64px;border-radius:18px;background:#151e2e;display:flex;align-items:center;justify-content:center}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.status{margin:0 28px;border-radius:30px;padding:26px 30px;display:flex;align-items:center;min-height:120px}
+.status b{display:block;font-size:34px}.status span{font-size:24px;opacity:.92}
+.ready{background:linear-gradient(135deg,#047857,#065f46)}
+.run{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+.wave{margin-left:auto;display:flex;gap:6px;align-items:center;height:50px}.wave i{width:8px;border-radius:4px;background:#fff}
+.chat{position:absolute;left:0;right:0;top:330px;bottom:330px;padding:22px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;overflow:hidden}
+.bb{max-width:86%;padding:18px 26px;border-radius:34px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.bb small{display:block;font-size:20px;font-weight:800;letter-spacing:.08em;margin-bottom:4px}
+.bb p{font-size:38px;line-height:1.3;color:#e2e8f0}
+.oth{align-self:flex-start;background:#1e293b;border-bottom-left-radius:12px}.oth small{color:#38bdf8}
+.own{align-self:flex-end;background:#1e3a8a;border-bottom-right-radius:12px}.own small{color:#facc15}
+.empty{position:absolute;left:0;right:0;top:640px;text-align:center;color:#64748b;font-size:30px}
+.empty div{width:120px;height:120px;border-radius:50%;background:#1e293b;margin:0 auto 22px;display:flex;align-items:center;justify-content:center}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#151e2e;border-radius:48px 48px 0 0;padding:30px 28px 44px}
+.acts{display:flex;justify-content:space-around;margin-bottom:28px}
+.acts div{text-align:center;color:#94a3b8;font-size:22px}
+.acts span{width:84px;height:84px;border-radius:50%;background:#1e293b;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#cbd5e1}
+.pills{display:flex;gap:18px}
+.pill{flex:1;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:30px}
+/* settings dialog */
+.dlg{position:absolute;left:24px;right:24px;top:110px;bottom:40px;background:#151e2e;border-radius:40px;padding:40px 38px;color:#e2e8f0}
+.dlg h3{font-size:42px;margin-bottom:28px}
+.lbl{font-size:26px;color:#94a3b8;font-weight:600;margin:24px 0 12px}
+.field{height:96px;border:3px solid #334155;border-radius:18px;display:flex;align-items:center;padding:0 26px;font-size:32px;color:#94a3b8;position:relative}
+.field.f{border-color:#60a5fa}
+.field em{position:absolute;top:-16px;left:20px;background:#151e2e;padding:0 8px;font-style:normal;font-size:20px;color:#60a5fa}
+.btn{height:90px;border-radius:45px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:30px;margin-top:22px}
+.ok{color:#4ade80;font-size:30px;font-weight:700;margin-top:22px}
+.row{display:flex;align-items:center;gap:18px;font-size:30px;padding:12px 0}
+.rad{width:40px;height:40px;border-radius:50%;border:4px solid #64748b;display:flex;align-items:center;justify-content:center}
+.rad.on{border-color:#60a5fa}.rad.on::after{content:"";width:20px;height:20px;border-radius:50%;background:#60a5fa}
+.sizes{display:flex;gap:12px}
+.sizes div{flex:1;height:80px;border-radius:16px;border:3px solid #334155;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600}
+.sizes div.on{border-color:#60a5fa;background:rgba(96,165,250,.18)}
+.prev{margin-top:16px;border-radius:18px;background:#0b1220;padding:18px 22px;color:#38bdf8;font-weight:600}
+.dd{height:92px;border:3px solid #334155;border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:30px}
+.note{font-size:22px;color:#94a3b8;margin-top:10px}
+/* android accessibility */
+.and{background:#000;color:#fff}
+.and h2{font-size:46px;font-weight:500;padding:40px 40px 30px}
+.it{padding:28px 40px;border-bottom:1px solid #222;display:flex;align-items:center;gap:24px}
+.it .tx{flex:1}.it .tx b{display:block;font-size:32px;font-weight:500}.it .tx span{font-size:24px;color:#9ca3af}
+.sw{width:96px;height:54px;border-radius:27px;background:#4b5563;position:relative}
+.sw::after{content:"";position:absolute;top:5px;left:5px;width:44px;height:44px;border-radius:50%;background:#e5e7eb;transition:none}
+.sw.on{background:#2563eb}.sw.on::after{left:47px;background:#fff}
+.pop{position:absolute;left:36px;right:36px;bottom:60px;background:#1f2937;border-radius:32px;padding:34px;font-size:27px;line-height:1.4;color:#e5e7eb}
+.pop b{display:block;font-size:32px;margin-bottom:12px}
+.pop .bt{display:flex;justify-content:flex-end;gap:40px;margin-top:22px;color:#60a5fa;font-weight:700;font-size:30px}
+/* call overlay */
+.callbar{position:absolute;left:60px;right:60px;top:10px;height:64px;font-size:22px !important;border-radius:30px;background:#0f766e;display:flex;align-items:center;gap:20px;padding:0 24px;font-size:22px;font-weight:600;opacity:0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* intro/outro */
+.center{position:absolute;left:0;right:0;text-align:center}
+.bigicon{width:300px;height:300px;border-radius:72px;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 4px rgba(255,255,255,.2)}
+h1{font-size:96px;font-weight:800;letter-spacing:-.02em}
+.slog{font-size:58px;font-weight:700;background:linear-gradient(90deg,#60a5fa,#34d399);-webkit-background-clip:text;color:transparent}
+.chips{display:flex;flex-direction:column;align-items:center;gap:26px}
+.chip{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:999px;padding:22px 40px;font-size:42px;font-weight:700}
+.ag{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#ef4444,#b91c1c);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px}
+</style></head><body>
+<div id="bg"></div>
+
+<!-- INTRO -->
+<div class="layer" id="intro">
+  <div class="center" style="top:520px"><img class="bigicon" src="icon.jpg" id="ii"></div>
+  <div class="center" style="top:920px"><h1 id="it">Live Call Captions</h1></div>
+  <div class="center" style="top:1060px"><div class="slog" id="is">Read every phone call live.</div></div>
+  <div class="center" style="top:1200px;font-size:38px;color:#cbd5e1;font-weight:500" id="ia">Live captions for deaf &amp; hard-of-hearing people</div>
+</div>
+
+<!-- CAPTION + PHONE -->
+<div class="layer" id="main">
+  <div id="cap"><div class="k" id="ck"></div><div class="t" id="ct"></div><div class="s" id="cs"></div></div>
+  <div id="phone">
+    <!-- settings key -->
+    <div class="scr" id="s1" style="background:rgba(11,18,32,1)">
+      <div class="sb"><span>12:30</span><span>▾ ▴ 86 %</span></div>
+      <div class="dlg">
+        <h3>Settings</h3>
+        <div class="lbl">Deepgram API key</div>
+        <div class="field" id="kf"><em id="ke">DEEPGRAM_API_KEY</em><span id="kv">DEEPGRAM_API_KEY</span></div>
+        <div class="btn" id="kb" style="background:#60a5fa;color:#0b1220">Save Key</div>
+        <div class="ok" id="kok">✓ API key saved</div>
+        <div class="note" style="font-size:24px;margin-top:18px">Get a free key after signing up at deepgram.com.</div>
+        <div class="lbl" style="margin-top:44px">Permissions</div>
+        <div class="btn" style="background:#334155;color:#e2e8f0;margin-top:8px">Microphone</div>
+        <div class="btn" style="background:#334155;color:#e2e8f0;margin-top:16px">Accessibility</div>
+      </div>
+    </div>
+    <!-- accessibility -->
+    <div class="scr and" id="s2">
+      <div class="sb" style="color:#9ca3af"><span>12:31</span><span>▾ ▴ 86 %</span></div>
+      <h2>‹ Accessibility</h2>
+      <div class="it"><div class="tx"><b>TalkBack</b><span>Off</span></div></div>
+      <div class="it"><div class="tx"><b>Select to Speak</b><span>Off</span></div></div>
+      <div class="it" id="arow" style="background:rgba(37,99,235,0)"><img src="icon.jpg" style="width:64px;height:64px;border-radius:14px"><div class="tx"><b>Live Call Captions</b><span id="ast">Off</span></div><div class="sw" id="asw"></div></div>
+      <div class="it"><div class="tx"><b>Magnification</b><span>Off</span></div></div>
+      <div class="pop" id="apop"><b>Live Call Captions</b>An aid for deaf and hard-of-hearing users: during a phone call it keeps the app active, starts microphone audio capture for live captions and opens the caption screen. It does not read screen content or other apps.<div class="bt"><span>Cancel</span><span id="aok">Allow</span></div></div>
+    </div>
+    <!-- customize -->
+    <div class="scr" id="s3" style="background:#0b1220">
+      <div class="sb"><span>12:32</span><span>▾ ▴ 86 %</span></div>
+      <div class="dlg" style="top:90px">
+        <h3 style="margin-bottom:6px">Settings</h3>
+        <div class="lbl">App theme</div>
+        <div class="row"><div class="rad" id="t0"></div>System default</div>
+        <div class="row"><div class="rad" id="t1"></div>Light</div>
+        <div class="row"><div class="rad" id="t2"></div>Dark</div>
+        <div class="lbl">Caption font size</div>
+        <div class="sizes"><div id="z0">Small</div><div id="z1">Medium</div><div id="z2">Large</div><div id="z3">Extra Large</div></div>
+        <div class="prev"><span style="font-size:20px;letter-spacing:.06em">SPEAKER 1</span><div id="pt" style="color:#e2e8f0;font-weight:400">Hello there</div></div>
+        <div class="lbl">Transcription language</div>
+        <div class="dd" id="ddb"><span>Phone language</span><span>▾</span></div>
+        <div class="note">The default option automatically uses the language set on your device.</div>
+        <div id="langs" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;font-size:22px;color:#cbd5e1"></div>
+      </div>
+    </div>
+    <!-- main app -->
+    <div class="scr" id="s4" style="background:#0b1220">
+      <div class="sb"><span id="clock">12:33</span><span>▾ ▴ 86 %</span></div>
+      <div class="top"><img src="icon.jpg"><div><div class="n">Live Call Captions</div></div>
+        <div class="ib"><span style="color:#cbd5e1"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span><span style="color:#cbd5e1"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></div></div>
+      <div class="status ready" id="st"><div><b id="stb">Ready</b><span id="sts">Captions start automatically during a call</span></div><div class="wave" id="wv"></div></div>
+      <div class="empty" id="emp"><div><svg width="56" height="56" viewBox="0 0 24 24" style="color:#64748b"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>Your transcript will appear here…</div>
+      <div class="chat" id="chat"></div>
+      <div class="callbar" id="cb"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M15 5a6 6 0 0 1 4 4M15 1a10 10 0 0 1 8 8M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span id="cbt">Dr. Novak's clinic · Speakerphone on</span></div>
+      <div class="sheet">
+        <div class="acts">
+          <div><span><svg width="38" height="38" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Contacts</div>
+          <div><span><svg width="38" height="38" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1"/><circle cx="12" cy="6" r="1"/><circle cx="18" cy="6" r="1"/><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/><circle cx="12" cy="18" r="1"/></svg></span>Dialer</div>
+          <div><span><svg width="38" height="38" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>Copy</div>
+          <div><span><svg width="38" height="38" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg></span>Clear</div>
+        </div>
+        <div class="pills">
+          <div class="pill" id="pa" style="background:#047857;color:#fff">● Start transcription</div>
+          <div class="pill" id="pb" style="background:#3f1d1d;color:#fca5a5">End</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="dots"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- OUTRO -->
+<div class="layer" id="outro">
+  <div class="center" style="top:360px"><img class="bigicon" src="icon.jpg" style="width:260px;height:260px"></div>
+  <div class="center" style="top:690px"><h1 style="font-size:84px">Live Call Captions</h1></div>
+  <div class="center" style="top:830px"><div class="slog" style="font-size:50px">Read every phone call live.</div></div>
+  <div class="center" style="top:1010px"><div class="chips">
+    <div class="chip" id="o1"><svg width="48" height="48" viewBox="0 0 24 24" style="color:#34d399"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>No audio or transcripts stored</div>
+    <div class="chip" id="o2"><span class="ag">AG</span>Free on Huawei AppGallery</div>
+  </div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const fade=(t,a,b,d=.45)=>cl(Math.min((t-a)/d,(b-t)/d));
+const LANGS=["English","Español","العربية","Bahasa Indonesia","Bahasa Melayu","ไทย","Türkçe","中文","Čeština","Deutsch","Français","Português","हिन्दी","Tiếng Việt","+ more"];
+$("langs").innerHTML=LANGS.map(l=>`<span style="background:#1e293b;border-radius:12px;padding:6px 12px">${l}</span>`).join("");
+const CONV=[ // [start, speaker(0 other,1 own), text]
+ [33.0,0,"Hello, this is Dr. Novak's dental clinic."],
+ [35.6,0,"Your appointment is confirmed for Tuesday at 10 a.m."],
+ [38.8,1,"Great, thank you! Can I come a bit earlier?"],
+ [41.4,0,"Sure, 9:30 is free. See you then!"],
+];
+const CAPS=[
+ [6,14,"Step 1","1. Enter your own Deepgram API key","Stays on your device · sent over an encrypted connection"],
+ [14,23,"Step 2","2. Enable Accessibility Service","Only starts live captions during calls — never reads the screen, SMS or call logs"],
+ [23,30,"Step 3","3. Auto phone language (60+ languages)","Dark mode & adjustable text size"],
+ [30,46,"Live call","Live speaker-separated captions during phone calls","Captions start automatically · speakerphone on"],
+];
+function render(t){
+  // intro 0-6
+  $("intro").style.opacity=t<6?cl(Math.min(t/0.6,(6-t)/0.5)):0;
+  const ip=ease(t/1.2); $("ii").style.transform=`scale(${0.7+0.3*ip})`; $("ii").style.opacity=ip;
+  $("it").style.opacity=ease((t-0.8)/0.8); $("it").style.transform=`translateY(${30*(1-ease((t-0.8)/0.8))}px)`;
+  $("is").style.opacity=ease((t-1.8)/0.8); $("ia").style.opacity=ease((t-2.8)/0.8);
+  // main 6-46
+  $("main").style.opacity=(t>=5.6&&t<46.6)?cl(Math.min((t-5.6)/0.5,(46.6-t)/0.5)):0;
+  let ci=CAPS.findIndex(c=>t>=c[0]&&t<c[1]); if(ci<0) ci=t<6?0:3;
+  const c=CAPS[ci]; $("ck").textContent=c[2]; $("ct").textContent=c[3]; $("cs").textContent=c[4];
+  const cf=cl(Math.min((t-c[0])/0.4,(c[1]-t)/0.4)); const capfade=(ci===0?cl((t-5.6)/0.5):cf); $("cap").style.opacity=(ci===3&&t>=45.6)?1:capfade;
+  [...document.querySelectorAll("#dots i")].forEach((d,i)=>d.className=i===ci?"on":"");
+  // screens
+  $("s1").style.opacity=t<14?1:cl((14.3-t)/0.3);
+  $("s2").style.opacity=(t>=13.8&&t<23.3)?cl(Math.min((t-13.8)/0.4,(23.3-t)/0.3)):0;
+  $("s3").style.opacity=(t>=22.8&&t<30.3)?cl(Math.min((t-22.8)/0.4,(30.3-t)/0.3)):0;
+  $("s4").style.opacity=t>=29.8?cl((t-29.8)/0.4):0;
+  // s1: typing key 7.5-10.5, press 11.2, saved 11.4
+  const n=Math.floor(cl((t-7.5)/3)*24);
+  $("kv").textContent=n>0?"•".repeat(n):"DEEPGRAM_API_KEY"; $("kv").style.color=n>0?"#e2e8f0":"#64748b";
+  $("kf").className="field"+(t>7&&t<11.2?" f":""); $("ke").style.opacity=n>0?1:0;
+  $("kb").style.transform=`scale(${t>11&&t<11.4?0.94:1})`; $("kok").style.opacity=ease((t-11.4)/0.4);
+  // s2: tap row at 16, popup 16.4-19.6, allow 19.2, switch on 19.6
+  $("arow").style.background=(t>15.7&&t<16.4)?"rgba(37,99,235,.25)":"transparent";
+  $("apop").style.opacity=(t>16.3&&t<19.7)?cl(Math.min((t-16.3)/0.3,(19.7-t)/0.3)):0;
+  $("aok").style.background=(t>19.0&&t<19.5)?"rgba(96,165,250,.25)":"transparent"; $("aok").style.borderRadius="10px";
+  const on=t>=19.6; $("asw").className="sw"+(on?" on":""); $("ast").textContent=on?"On":"Off"; $("ast").style.color=on?"#60a5fa":"#9ca3af";
+  // s3: theme dark at 24.2, size large 25.8, dropdown 27.2
+  const th=t<24.2?0:2; ["t0","t1","t2"].forEach((id,i)=>$(id).className="rad"+(i===th?" on":""));
+  const z=t<25.8?1:2; ["z0","z1","z2","z3"].forEach((id,i)=>$(id).className=i===z?"on":"");
+  $("pt").style.fontSize=(z===1?30:38)+"px";
+  $("ddb").style.borderColor=(t>27&&t<30)?"#60a5fa":"#334155";
+  $("langs").style.opacity=ease((t-27.2)/0.6);
+  // s4 live call: incoming 31.2, run 32.2, end 45.0
+  const running=t>=32.2&&t<45.0;
+  $("cb").style.opacity=(t>31.0&&t<45.0)?cl(Math.min((t-31)/0.3,(45-t)/0.3)):0;
+  const sec=Math.max(0,Math.floor(t-32.2)); $("cbt").textContent=(t<32.2?"Incoming call · Dr. Novak's clinic":"Dr. Novak's clinic · Speakerphone on · 00:"+String(sec).padStart(2,"0"));
+  $("st").className="status "+(running?"run":"ready");
+  $("stb").textContent=running?"Transcription in progress…":"Ready";
+  $("sts").textContent=running?"Call in progress · 00:"+String(sec).padStart(2,"0"):"Captions start automatically during a call";
+  $("wv").innerHTML=running?[.35,.65,1,.5,.85,.45,.3].map((b,i)=>`<i style="height:${Math.max(8,50*b*(0.55+0.45*Math.abs(Math.sin((t/0.9+i*0.15)*2*Math.PI))))}px"></i>`).join(""):"";
+  $("pa").innerHTML=running?"■ Stop":"● Start transcription"; $("pa").style.background=running?"#334155":"#047857";
+  $("pb").innerHTML=running?"End call":"End"; $("pb").style.background=running?(t>44.4?"#b91c1c":"#dc2626"):"#3f1d1d"; $("pb").style.color=running?"#fff":"#fca5a5";
+  $("pb").style.transform=`scale(${t>44.4&&t<44.9?0.95:1})`;
+  // bubbles
+  let html=""; let any=false;
+  for(const [s,sp,txt] of CONV){ if(t<s) continue; any=true;
+    const words=txt.split(" "); const k=Math.min(words.length,Math.floor((t-s)/0.16)+1);
+    const a=ease((t-s)/0.25);
+    html+=`<div class="bb ${sp?"own":"oth"}" style="opacity:${a};transform:translateY(${(1-a)*20}px)"><small>SPEAKER ${sp?2:1}</small><p>${words.slice(0,k).join(" ")}</p></div>`;}
+  $("chat").innerHTML=html; $("emp").style.opacity=any?0:1;
+  // outro
+  $("outro").style.opacity=t>=46?cl((t-46)/0.6):0;
+  $("o1").style.opacity=ease((t-47)/0.6); $("o1").style.transform=`translateY(${30*(1-ease((t-47)/0.6))}px)`;
+  $("o2").style.opacity=ease((t-47.8)/0.6); $("o2").style.transform=`translateY(${30*(1-ease((t-47.8)/0.6))}px)`;
+}
+window.render=render; render(0);
+</script></body></html>
