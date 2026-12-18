@@ -2,6 +2,7 @@
 window.I18N = {
 en: {
   _name: "English",
+  video_play: "Play video",
   title: "Live Call Captions – live captions for every phone call",
   desc: "Android app that turns phone calls into large, colour-coded live captions. For deaf and hard-of-hearing people. Free on Huawei AppGallery.",
   app_name: "Live Call Captions",
@@ -73,6 +74,7 @@ en: {
 },
 cs: {
   _name: "Čeština",
+  video_play: "Přehrát video",
   title: "Live Call Captions – živé titulky pro každý telefonní hovor",
   desc: "Aplikace pro Android, která převádí telefonní hovory na velké barevné titulky v reálném čase. Pro neslyšící a nedoslýchavé. Zdarma v Huawei AppGallery.",
   app_name: "Live Call Captions",
@@ -144,6 +146,7 @@ cs: {
 },
 zh: {
   _name: "中文",
+  video_play: "播放视频",
   title: "通话实时字幕 – 每一通电话的实时字幕",
   desc: "一款将电话通话实时转换为大号彩色字幕的 Android 应用，专为听障人士设计。可在华为应用市场免费下载。",
   app_name: "通话实时字幕",
@@ -215,6 +218,7 @@ zh: {
 },
 es: {
   _name: "Español",
+  video_play: "Ver vídeo",
   title: "Live Call Captions – subtítulos en directo para cada llamada",
   desc: "App para Android que convierte las llamadas en subtítulos grandes y de colores en tiempo real. Para personas sordas y con problemas de audición. Gratis en Huawei AppGallery.",
   app_name: "Live Call Captions",
@@ -286,6 +290,7 @@ es: {
 },
 id: {
   _name: "Bahasa Indonesia",
+  video_play: "Putar video",
   title: "Live Call Captions – teks langsung untuk setiap panggilan telepon",
   desc: "Aplikasi Android yang mengubah panggilan telepon menjadi teks besar berwarna secara langsung. Untuk tunarungu dan orang dengan gangguan pendengaran. Gratis di Huawei AppGallery.",
   app_name: "Live Call Captions",
@@ -357,6 +362,7 @@ id: {
 },
 ms: {
   _name: "Bahasa Melayu",
+  video_play: "Main video",
   title: "Live Call Captions – sari kata langsung untuk setiap panggilan telefon",
   desc: "Aplikasi Android yang menukar panggilan telefon kepada sari kata besar berwarna secara langsung. Untuk golongan pekak dan kurang pendengaran. Percuma di Huawei AppGallery.",
   app_name: "Live Call Captions",
@@ -428,6 +434,7 @@ ms: {
 },
 ar: {
   _name: "العربية",
+  video_play: "تشغيل الفيديو",
   title: "Live Call Captions – ترجمة نصية مباشرة لكل مكالمة هاتفية",
   desc: "تطبيق أندرويد يحوّل المكالمات الهاتفية إلى نصوص كبيرة وملوّنة مباشرة. مصمم للصم وضعاف السمع. مجاني على متجر Huawei AppGallery.",
   app_name: "Live Call Captions",
@@ -499,6 +506,7 @@ ar: {
 },
 th: {
   _name: "ไทย",
+  video_play: "เล่นวิดีโอ",
   title: "Live Call Captions – คำบรรยายสดสำหรับทุกการโทร",
   desc: "แอป Android ที่แปลงการโทรเป็นคำบรรยายตัวใหญ่หลากสีแบบเรียลไทม์ สำหรับผู้พิการทางการได้ยินและผู้มีปัญหาการได้ยิน ดาวน์โหลดฟรีบน Huawei AppGallery",
   app_name: "Live Call Captions",
@@ -570,6 +578,7 @@ th: {
 },
 tr: {
   _name: "Türkçe",
+  video_play: "Videoyu oynat",
   title: "Live Call Captions – her telefon görüşmesi için canlı altyazı",
   desc: "Telefon görüşmelerini gerçek zamanlı, büyük ve renkli altyazılara dönüştüren Android uygulaması. İşitme engelliler ve az işitenler için. Huawei AppGallery'de ücretsiz.",
   app_name: "Live Call Captions",
