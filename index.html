@@ -292,6 +292,7 @@ function setLang(l) {
     document.getElementById("vthumb").style.backgroundImage = "url(https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg)";
   }
   const vb = document.querySelector("#vthumb b"); if (vb) vb.textContent = t.video_play;
+  document.querySelectorAll('a[href^="privacy-policy.html"]').forEach(a => a.href = l === "en" ? "privacy-policy.html" : "privacy-policy.html?lang=" + l);
   sel.value = l;
   document.getElementById("langcode").textContent = l.toUpperCase();
   try { localStorage.setItem("lang", l); } catch (e) {}

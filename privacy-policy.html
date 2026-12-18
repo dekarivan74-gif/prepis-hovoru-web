@@ -1,129 +1,416 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – Live Call Captions / Přepis hovoru</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; }
-    h1, h2 { color: #022877; }
-    a { color: #1d4ed8; }
-    .back { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; color: #022877; margin-bottom: 20px; }
-    .back img { width: 40px; height: 40px; border-radius: 10px; }
-    section { border-bottom: 1px solid #cbd5e1; margin-bottom: 36px; padding-bottom: 24px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Live Call Captions</title>
+<meta name="description" content="Privacy policy of the Live Call Captions app (Přepis hovoru): no storage of calls or transcripts by the developer, audio sent encrypted to Deepgram with your own API key and mip_opt_out=true.">
+<meta name="theme-color" content="#022877">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:100%}
+html[data-scale="1"]{font-size:115%}
+html[data-scale="2"]{font-size:130%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Thai",sans-serif;color:#0f172a;background:#f4f6fb;line-height:1.65}
+svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.top{background:radial-gradient(900px 300px at 80% -40%,#1d4ed8 0%,transparent 60%),linear-gradient(180deg,#022877 0%,#01133b 100%);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:880px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:1.375rem;letter-spacing:-.01em;line-height:1.1}
+.brand img{width:48px;height:48px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.2)}
+.tools{display:flex;align-items:center;gap:8px}
+.tbtn,.langbox{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;height:40px}
+.tbtn{min-width:48px;padding:0 12px;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:#fff;color:#0f172a}
+.langbox{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0 12px;cursor:pointer}
+.langbox .car{width:.9rem;height:.9rem;opacity:.8}
+.langbox select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.langbox select option{color:#0f172a}
+.langbox:focus-within{outline:3px solid #60a5fa;outline-offset:2px}
+.backbar{max-width:880px;margin:0 auto;padding:0 20px 18px}
+.backbar a{color:#cbd5e1;text-decoration:none;font-weight:600;font-size:.95rem}
+.backbar a:hover{color:#fff}
+main{max-width:880px;margin:-4px auto 0;padding:24px 20px 48px}
+article{background:#fff;border:1px solid #eef2f7;border-radius:24px;padding:28px 24px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+html.js article:not(.on){display:none}
+html:not(.js) article+article{margin-top:24px}
+h1{font-size:2rem;line-height:1.2;letter-spacing:-.01em;color:#022877;margin-bottom:6px}
+.eff{color:#64748b;font-weight:600;font-size:.92rem}
+.tl{background:#eff6ff;border-inline-start:4px solid #2563eb;border-radius:10px;padding:10px 14px;margin:16px 0 8px;font-size:.9rem;color:#1e3a8a}
+h2{font-size:1.2rem;color:#022877;margin:26px 0 8px;padding-top:14px;border-top:1px solid #e2e8f0}
+p{margin:8px 0}
+ul{margin:8px 0;padding-inline-start:1.3em}
+li{margin:8px 0}
+a{color:#1d4ed8}
+.back2{margin-top:28px}
+.back2 a{font-weight:700;text-decoration:none}
+html[dir="rtl"] .back2 a,html[dir="rtl"] .backbar a{unicode-bidi:plaintext}
+footer{max-width:880px;margin:0 auto;padding:0 20px 40px;font-size:.85rem;color:#64748b}
+@media(max-width:480px){
+ .nav{padding:12px 16px}.brand span{max-width:7.5em}
+ .tbtn{min-width:44px;padding:0 10px}.langbox{padding:0 10px}
+ article{padding:22px 18px;border-radius:20px}h1{font-size:1.6rem}
+}
+</style>
 </head>
 <body>
-  <a class="back" href="./"><img src="icon-192.png" alt="">Live Call Captions</a>
-  <h1>Privacy Policy / Zásady ochrany soukromí / 隐私政策</h1>
-  <p><strong>Effective Date / Platnost od / 生效日期:</strong> December 2026</p>
-
-  <section lang="en">
-    <h2>English</h2>
-    <h3>1. Developer and contact</h3>
-    <p>Developer (data controller for the App itself): Gotoro, Prague, Czechia. Contact: <a href="mailto:Dekar.ivan74@gmail.com">Dekar.ivan74@gmail.com</a>.</p>
-
-    <h3>2. Data and audio processing</h3>
-    <p>Live Call Captions ("the App") is an assistive speech-to-text tool. The App does not send your contacts or call history to the developer. During active transcription, live audio is streamed securely (TLS/WSS) from your device to the Deepgram speech recognition API using your own API key. Audio is processed to generate captions and is not stored by the developer.</p>
-
-    <h3>3. Deepgram and transfers outside the EU</h3>
-    <p>Deepgram, Inc. is a company in the United States, so audio sent for transcription is transferred outside the EU/EEA. Deepgram processes the audio under your own Deepgram account and is subject to its own terms and privacy policy: <a href="https://deepgram.com/privacy">https://deepgram.com/privacy</a>. The App sends Deepgram's data-retention opt-out parameter (<code>mip_opt_out=true</code>) with every request. According to Deepgram, audio and transcripts of such requests are retained only for the time needed to process the request and are not used to train Deepgram's models. Please review Deepgram's terms and your account settings. The developer has no access to your Deepgram account or the data stored there.</p>
-
-    <h3>4. Local storage and permissions</h3>
-    <ul>
-      <li><strong>Microphone and phone state:</strong> Used to capture call audio and, when enabled, detect call state and open captions.</li>
-      <li><strong>Contacts (<code>READ_CONTACTS</code>):</strong> Optional. Used only on your device to look up selected contact names and phone numbers when dialing. Contact data is never uploaded or shared.</li>
-      <li><strong>Accessibility service:</strong> An aid for deaf and hard-of-hearing users. During a phone call it keeps the transcription service active, starts microphone audio capture for live captions (the audio is used only for transcription as described above) and opens the caption screen once at the start of the call. It does not read or store screen content or the content of other apps.</li>
-      <li><strong>Local settings:</strong> Your API key and preferences are stored locally on your device until you delete them or uninstall the App. Captions are held in app memory for the active session; the App does not provide persistent transcript history.</li>
-      <li><strong>Feedback:</strong> If you tap "Send feedback" in the App, your own email app opens a pre-filled message to the developer containing the App version, device model and Android version. Nothing is sent unless you send the email yourself. It is used only to answer you and improve the App.</li>
-    </ul>
-
-    <h3>5. Your responsibility</h3>
-    <p>You are responsible for using the App lawfully. Depending on the country, transcribing a call may require the consent of the other party. Inform the other party where the law requires it.</p>
-
-    <h3>6. Your rights</h3>
-    <p>The developer does not hold your call audio or transcripts. Under the GDPR you have the rights of access, rectification, erasure, restriction, objection and data portability; requests concerning data processed by Deepgram should be sent to Deepgram, and any other request to the contact above. You may also lodge a complaint with your data protection authority (in Czechia: Úřad pro ochranu osobních údajů).</p>
-
-    <h3>7. Children</h3>
-    <p>The App is not intended for children under 16 and the developer does not knowingly collect data from them.</p>
-
-    <h3>8. Compatibility</h3>
-    <p>Full automatic captioning of regular phone calls, including automatic speakerphone, is designed for Huawei devices (EMUI / HarmonyOS). On some phones with newer versions of Android you may need to turn the speakerphone on manually.</p>
-
-    <h3>FAQ: What happens after the initial $200 Deepgram credit runs out?</h3>
-    <p>The $200 starter credit (no credit card required) covers hundreds of hours of live transcription. Once it is used up, requests simply stop unless you add a payment method in your Deepgram account. There is no monthly subscription: on Pay as you go, you only pay for the audio you actually transcribe (roughly a few dozen cents per hour depending on language and options).</p>
-  </section>
-
-  <section lang="cs">
-    <h2>Čeština</h2>
-    <h3>1. Vývojář a kontakt</h3>
-    <p>Vývojář (správce údajů pro samotnou aplikaci): Gotoro, Praha, Česko. Kontakt: <a href="mailto:Dekar.ivan74@gmail.com">Dekar.ivan74@gmail.com</a>.</p>
-
-    <h3>2. Zpracování údajů a zvuku</h3>
-    <p>Přepis hovoru („aplikace“) je asistenční nástroj pro převod řeči na text. Aplikace neodesílá vývojáři vaše kontakty ani historii hovorů. Během aktivního přepisu se živý zvuk zabezpečeně (TLS/WSS) přenáší ze zařízení do služby rozpoznávání řeči Deepgram pomocí vašeho vlastního API klíče. Zvuk se zpracovává za účelem vytvoření titulků a vývojář jej neukládá.</p>
-
-    <h3>3. Deepgram a přenos mimo EU</h3>
-    <p>Deepgram, Inc. je společnost se sídlem v USA, takže zvuk odeslaný k přepisu se přenáší mimo EU/EHP. Deepgram zvuk zpracovává v rámci vašeho vlastního účtu u Deepgramu a řídí se vlastními podmínkami a zásadami ochrany osobních údajů: <a href="https://deepgram.com/privacy">https://deepgram.com/privacy</a>. Aplikace s každým požadavkem odesílá parametr Deepgramu pro odhlášení z uchovávání dat (<code>mip_opt_out=true</code>). Podle Deepgramu se zvuk a přepisy takových požadavků uchovávají jen po dobu nutnou ke zpracování požadavku a nepoužívají se k trénování modelů Deepgramu. Prostudujte si prosím podmínky Deepgramu a nastavení svého účtu. Vývojář nemá přístup k vašemu účtu u Deepgramu ani k datům, která jsou tam uložena.</p>
-
-    <h3>4. Místní úložiště a oprávnění</h3>
-    <ul>
-      <li><strong>Mikrofon a stav telefonu:</strong> Používají se k zachycení zvuku hovoru a při zapnutí také ke zjištění stavu hovoru a otevření titulků.</li>
-      <li><strong>Kontakty (<code>READ_CONTACTS</code>):</strong> Volitelné oprávnění. Používá se pouze v zařízení k vyhledání jmen a telefonních čísel vybraných kontaktů při vytáčení. Kontakty se nikdy neodesílají ani nesdílejí.</li>
-      <li><strong>Služba Zpřístupnění:</strong> Pomůcka pro neslyšící a nedoslýchavé. Během telefonního hovoru udržuje službu přepisu aktivní, spouští zachytávání zvuku z mikrofonu pro živé titulky (zvuk se používá jen k přepisu popsanému výše) a na začátku hovoru jednou otevře obrazovku s titulky. Nečte ani neukládá obsah obrazovky ani jiných aplikací.</li>
-      <li><strong>Místní nastavení:</strong> API klíč a předvolby se ukládají pouze v zařízení, dokud je nesmažete nebo aplikaci neodinstalujete. Titulky zůstávají v paměti aplikace během aktivní relace; aplikace neposkytuje trvalou historii přepisů.</li>
-      <li><strong>Zpětná vazba:</strong> Pokud v aplikaci klepnete na „Napsat názor“, otevře se vaše vlastní emailová aplikace s předvyplněnou zprávou vývojáři obsahující verzi aplikace, model zařízení a verzi Androidu. Nic se neodešle, dokud email sami neodešlete. Slouží jen k odpovědi a zlepšení aplikace.</li>
-    </ul>
-
-    <h3>5. Vaše odpovědnost</h3>
-    <p>Za zákonné používání aplikace odpovídáte vy. Podle země může přepis hovoru vyžadovat souhlas druhé strany. Pokud to zákon vyžaduje, druhou stranu informujte.</p>
-
-    <h3>6. Vaše práva</h3>
-    <p>Vývojář neuchovává zvuk vašich hovorů ani jejich přepisy. Podle GDPR máte právo na přístup, opravu, výmaz, omezení zpracování, námitku a přenositelnost údajů; požadavky týkající se údajů zpracovávaných Deepgramem adresujte Deepgramu, ostatní požadavky na výše uvedený kontakt. Můžete také podat stížnost u dozorového úřadu (v Česku Úřad pro ochranu osobních údajů).</p>
-
-    <h3>7. Děti</h3>
-    <p>Aplikace není určena dětem mladším 16 let a vývojář od nich vědomě nesbírá žádné údaje.</p>
-
-    <h3>8. Kompatibilita</h3>
-    <p>Plný automatický přepis klasických hovorů včetně automatického hlasitého odposlechu je určen pro zařízení Huawei (EMUI / HarmonyOS). Na části telefonů s novějšími verzemi Androidu může být nutné zapnout hlasitý odposlech ručně.</p>
-
-    <h3>FAQ: Co se stane po vyčerpání úvodního kreditu 200 USD od Deepgramu?</h3>
-    <p>Úvodní kredit 200 USD (bez nutnosti zadávat kartu) vystačí na stovky hodin živého přepisu. Po jeho vyčerpání se přepis jednoduše zastaví, pokud si v účtu Deepgram nepřidáte platební metodu. Není tu žádný měsíční paušál: v režimu Pay as you go platíte jen za skutečně přepsaný čas (řádově desítky centů za hodinu hovoru podle zvoleného jazyka a funkcí).</p>
-  </section>
-
-  <section lang="zh-Hans">
-    <h2>简体中文</h2>
-    <h3>1. 开发者与联系方式</h3>
-    <p>开发者（本应用本身的数据控制者）：Gotoro，捷克布拉格。联系邮箱：<a href="mailto:Dekar.ivan74@gmail.com">Dekar.ivan74@gmail.com</a>。</p>
-
-    <h3>2. 数据与音频处理</h3>
-    <p>通话实时字幕（“本应用”）是一款辅助语音转文字工具。本应用不会向开发者发送您的联系人或通话记录。转写期间，实时音频会通过 TLS/WSS 加密，从您的设备传输到 Deepgram 语音识别 API，并使用您自己的 API 密钥。音频仅用于生成字幕，开发者不会存储音频。</p>
-
-    <h3>3. Deepgram 与欧盟以外的数据传输</h3>
-    <p>Deepgram, Inc. 是一家美国公司，因此发送转写的音频会被传输到欧盟/欧洲经济区以外。Deepgram 在您自己的 Deepgram 账户下处理音频，并适用其自身的条款和隐私政策：<a href="https://deepgram.com/privacy">https://deepgram.com/privacy</a>。本应用在每次请求中都会发送 Deepgram 的数据保留退出参数（<code>mip_opt_out=true</code>）。据 Deepgram 称，此类请求的音频和转写文本仅在处理请求所需的时间内保留，不会用于训练 Deepgram 的模型。请查阅 Deepgram 的条款以及您的账户设置。开发者无法访问您的 Deepgram 账户及其中存储的数据。</p>
-
-    <h3>4. 本地存储与权限</h3>
-    <ul>
-      <li><strong>麦克风和电话状态：</strong>用于采集通话音频；启用后，也用于检测通话状态并打开字幕。</li>
-      <li><strong>联系人（<code>READ_CONTACTS</code>）：</strong>可选权限。仅在您的设备上查找所选联系人的姓名和电话号码以便拨号。联系人绝不会被上传或分享。</li>
-      <li><strong>无障碍服务：</strong>为听障人士提供的辅助功能。在电话通话期间保持转写服务运行，启动麦克风音频采集以生成实时字幕（音频仅用于上述转写），并在通话开始时打开一次字幕界面。它不会读取或存储屏幕内容或其他应用的内容。</li>
-      <li><strong>本地设置：</strong>API 密钥和偏好设置仅保存在您的设备上，直到您删除它们或卸载本应用。字幕仅在当前会话期间保存在应用内存中；本应用不提供持久化的转写历史记录。</li>
-      <li><strong>意见反馈：</strong>如果您在应用中点击“发送反馈”，将打开您自己的邮件应用，并预先填写一封发给开发者的邮件，其中包含应用版本、设备型号和 Android 版本。除非您亲自发送邮件，否则不会发送任何内容。这些信息仅用于回复您和改进应用。</li>
-    </ul>
-
-    <h3>5. 您的责任</h3>
-    <p>您应合法使用本应用。根据所在国家或地区，转写通话可能需要取得对方的同意。如法律要求，请告知通话对方。</p>
-
-    <h3>6. 您的权利</h3>
-    <p>开发者不保存您的通话音频或转写文本。根据 GDPR，您享有访问、更正、删除、限制处理、反对和数据可携带的权利；涉及 Deepgram 处理的数据的请求请发送给 Deepgram，其他请求请发送至上述联系邮箱。您也可以向数据保护监管机构投诉（在捷克为 Úřad pro ochranu osobních údajů）。</p>
-
-    <h3>7. 儿童</h3>
-    <p>本应用不面向 16 岁以下儿童，开发者不会有意收集其数据。</p>
-
-    <h3>8. 兼容性</h3>
-    <p>对普通电话的完整自动转写（包括自动开启免提）专为华为设备（EMUI / HarmonyOS）设计。在部分运行较新版本 Android 的手机上，可能需要手动开启免提。</p>
-
-    <h3>常见问题：Deepgram 赠送的 200 美元初始额度用完后会怎样？</h3>
-    <p>注册即送的 200 美元额度（无需绑定银行卡）可用数百小时实时转写。额度用完后，除非您在 Deepgram 账户中添加付款方式，否则转写会自动停止。按量付费（Pay as you go）无月租，仅按实际转写时长计费（视语言与功能设置，每小时约数十美分）。</p>
-  </section>
+<div class="top">
+  <header class="nav">
+    <a class="brand home" href="./"><img src="icon-192.png" alt=""><span>Live Call Captions</span></a>
+    <div class="tools">
+      <button class="tbtn" id="aplus" dir="ltr" type="button" aria-pressed="false" aria-label="Larger text" title="Larger text">A+</button>
+      <label class="langbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langcode">EN</span><svg class="car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <select id="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="cs">Čeština</option>
+          <option value="zh">中文</option>
+          <option value="es">Español</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="ms">Bahasa Melayu</option>
+          <option value="ar">العربية</option>
+          <option value="th">ไทย</option>
+          <option value="tr">Türkçe</option>
+        </select></label>
+    </div>
+  </header>
+  <div class="backbar"><a class="home" id="backtop" href="./">← Back to home page</a></div>
+</div>
+<main>
+    <article data-l="en" lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="eff">Effective date: 18 December 2026</p>
+      <p class="tl">This policy is available in 9 languages. If the translations differ, the English version applies.</p>
+      <h2>1. Developer and contact</h2>
+      <p>Developer (data controller for the App itself): Gotoro, Prague, Czechia. Contact: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>.</p>
+      <h2>2. Data and audio processing</h2>
+      <p>Live Call Captions ("the App") is an assistive speech-to-text tool for deaf and hard-of-hearing people. The developer does not store your calls, call audio or transcripts and does not run any server that receives them. The App does not send your contacts or call history to the developer. During active transcription, live audio is streamed encrypted (TLS/WSS) directly from your device to the Deepgram speech recognition API using your own API key. Audio is used only to generate captions.</p>
+      <h2>3. Deepgram and transfers outside the EU</h2>
+      <p>Deepgram, Inc. is a company in the United States, so audio sent for transcription is transferred outside the EU/EEA. Deepgram processes the audio under your own Deepgram account and is subject to its own terms and privacy policy: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>. The App sends Deepgram's data-retention opt-out parameter (mip_opt_out=true) with every request. According to Deepgram, audio and transcripts of such requests are kept only for the time needed to process the request and are not used to train Deepgram's models. The developer has no access to your Deepgram account or the data stored there.</p>
+      <h2>4. Permissions and local storage</h2>
+      <ul>
+        <li><strong>Microphone:</strong> captures call audio (with speakerphone) for live captions, only while transcription is running.</li>
+        <li><strong>Phone state:</strong> detects when a call starts or ends so captions can start and stop automatically.</li>
+        <li><strong>Phone calls:</strong> used only to end a call when you tap End Call.</li>
+        <li><strong>Contacts (optional):</strong> used only on your device to show the name and number of a contact you pick for dialing. Contacts are never uploaded or shared.</li>
+        <li><strong>Notifications:</strong> shows a notification while transcription is running.</li>
+        <li><strong>Accessibility service:</strong> an aid for deaf and hard-of-hearing users. During a phone call it opens the caption screen once at the start of the call and keeps the transcription and microphone audio capture running during the call. It does not read or store screen content, SMS messages, call history or the content of other apps.</li>
+        <li><strong>Local settings:</strong> your API key and preferences are stored only on your device until you delete them or uninstall the App. Captions are kept in app memory only for the current session; the App does not keep a transcript history.</li>
+        <li><strong>Feedback:</strong> if you tap "Send feedback", your own email app opens a pre-filled message to the developer with the App version, device model and Android version. Nothing is sent unless you send the email yourself. It is used only to answer you and improve the App.</li>
+      </ul>
+      <h2>5. Your responsibility</h2>
+      <p>You are responsible for using the App lawfully. Depending on the country, transcribing a call may require the consent of the other party. Inform the other party where the law requires it.</p>
+      <h2>6. Your rights (GDPR)</h2>
+      <p>The developer does not hold your call audio or transcripts. Under the GDPR you have the rights of access, rectification, erasure, restriction of processing, objection and data portability. Requests concerning data processed by Deepgram should be sent to Deepgram; any other request to the contact above. You may also lodge a complaint with a data protection authority (in Czechia: Úřad pro ochranu osobních údajů, www.uoou.cz).</p>
+      <h2>7. Children</h2>
+      <p>The App is not intended for children under 16 and the developer does not knowingly collect data from them.</p>
+      <h2>8. Compatibility</h2>
+      <p>Fully automatic captioning of regular phone calls, including automatic speakerphone, is designed for Huawei devices (EMUI / HarmonyOS). On some phones with newer Android versions you may need to turn on speakerphone manually.</p>
+      <h2>9. Deepgram credit</h2>
+      <p>The $200 Deepgram starter credit (no credit card required) covers hundreds of hours of live transcription. When it is used up, transcription stops unless you add a payment method in your Deepgram account. There is no monthly fee: on pay-as-you-go you only pay for the audio you actually transcribe.</p>
+      <p class="back2"><a href="./" class="home">← Back to home page</a></p>
+    </article>
+    <article data-l="cs" lang="cs">
+      <h1>Zásady ochrany osobních údajů</h1>
+      <p class="eff">Platnost od: 18. prosince 2026</p>
+      <p class="tl">Tyto zásady jsou k dispozici v 9 jazycích. Pokud se překlady liší, platí anglická verze.</p>
+      <h2>1. Vývojář a kontakt</h2>
+      <p>Vývojář (správce údajů pro samotnou aplikaci): Gotoro, Praha, Česko. Kontakt: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>.</p>
+      <h2>2. Zpracování údajů a zvuku</h2>
+      <p>Live Call Captions / Přepis hovoru („aplikace“) je asistenční nástroj pro převod řeči na text pro neslyšící a nedoslýchavé. Vývojář neukládá vaše hovory, zvuk hovorů ani přepisy a neprovozuje žádný server, který by je přijímal. Aplikace neodesílá vývojáři vaše kontakty ani historii hovorů. Během aktivního přepisu se živý zvuk šifrovaně (TLS/WSS) přenáší přímo ze zařízení do služby rozpoznávání řeči Deepgram pomocí vašeho vlastního API klíče. Zvuk se používá jen k vytvoření titulků.</p>
+      <h2>3. Deepgram a přenos mimo EU</h2>
+      <p>Deepgram, Inc. je společnost se sídlem v USA, takže zvuk odeslaný k přepisu se přenáší mimo EU/EHP. Deepgram zvuk zpracovává v rámci vašeho vlastního účtu u Deepgramu a řídí se vlastními podmínkami a zásadami ochrany osobních údajů: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>. Aplikace s každým požadavkem odesílá parametr Deepgramu pro odhlášení z uchovávání dat (mip_opt_out=true). Podle Deepgramu se zvuk a přepisy takových požadavků uchovávají jen po dobu nutnou ke zpracování a nepoužívají se k trénování modelů Deepgramu. Vývojář nemá přístup k vašemu účtu u Deepgramu ani k datům, která jsou tam uložena.</p>
+      <h2>4. Oprávnění a místní úložiště</h2>
+      <ul>
+        <li><strong>Mikrofon:</strong> zachytává zvuk hovoru (přes hlasitý odposlech) pro živé titulky, a to jen během přepisu.</li>
+        <li><strong>Stav telefonu:</strong> zjišťuje začátek a konec hovoru, aby se titulky mohly samy spustit a zastavit.</li>
+        <li><strong>Telefonní hovory:</strong> slouží jen k ukončení hovoru, když klepnete na Ukončit hovor.</li>
+        <li><strong>Kontakty (volitelné):</strong> používají se jen v zařízení k zobrazení jména a čísla kontaktu, kterého vyberete k volání. Kontakty se nikdy neodesílají ani nesdílejí.</li>
+        <li><strong>Oznámení:</strong> zobrazuje oznámení, když přepis běží.</li>
+        <li><strong>Služba přístupnosti:</strong> pomůcka pro neslyšící a nedoslýchavé. Během telefonního hovoru jednou na začátku hovoru otevře obrazovku s titulky a udržuje přepis a zachytávání zvuku z mikrofonu v chodu po dobu hovoru. Nečte ani neukládá obsah obrazovky, SMS zprávy, historii hovorů ani obsah jiných aplikací.</li>
+        <li><strong>Místní nastavení:</strong> API klíč a předvolby se ukládají jen v zařízení, dokud je nesmažete nebo aplikaci neodinstalujete. Titulky zůstávají v paměti aplikace jen během aktuální relace; aplikace neukládá historii přepisů.</li>
+        <li><strong>Zpětná vazba:</strong> pokud klepnete na „Napsat názor“, otevře se vaše vlastní emailová aplikace s předvyplněnou zprávou vývojáři obsahující verzi aplikace, model zařízení a verzi Androidu. Nic se neodešle, dokud email sami neodešlete. Slouží jen k odpovědi a zlepšení aplikace.</li>
+      </ul>
+      <h2>5. Vaše odpovědnost</h2>
+      <p>Za zákonné používání aplikace odpovídáte vy. Podle země může přepis hovoru vyžadovat souhlas druhé strany. Pokud to zákon vyžaduje, druhou stranu informujte.</p>
+      <h2>6. Vaše práva (GDPR)</h2>
+      <p>Vývojář neuchovává zvuk vašich hovorů ani jejich přepisy. Podle GDPR máte právo na přístup, opravu, výmaz, omezení zpracování, námitku a přenositelnost údajů. Požadavky týkající se údajů zpracovávaných Deepgramem adresujte Deepgramu, ostatní požadavky na výše uvedený kontakt. Můžete také podat stížnost u dozorového úřadu (v Česku Úřad pro ochranu osobních údajů, www.uoou.cz).</p>
+      <h2>7. Děti</h2>
+      <p>Aplikace není určena dětem mladším 16 let a vývojář od nich vědomě nesbírá žádné údaje.</p>
+      <h2>8. Kompatibilita</h2>
+      <p>Plně automatický přepis klasických hovorů včetně automatického hlasitého odposlechu je určen pro zařízení Huawei (EMUI / HarmonyOS). Na části telefonů s novějším Androidem může být nutné zapnout hlasitý odposlech ručně.</p>
+      <h2>9. Kredit Deepgram</h2>
+      <p>Úvodní kredit Deepgram 200 USD (bez platební karty) vystačí na stovky hodin živého přepisu. Po jeho vyčerpání se přepis zastaví, pokud si v účtu Deepgram nepřidáte platební metodu. Není tu žádný měsíční paušál: v režimu pay-as-you-go platíte jen za skutečně přepsaný zvuk.</p>
+      <p class="back2"><a href="./" class="home">← Zpět na hlavní stránku</a></p>
+    </article>
+    <article data-l="zh" lang="zh-Hans">
+      <h1>隐私政策</h1>
+      <p class="eff">生效日期：2026 年 12 月 18 日</p>
+      <p class="tl">本政策提供 9 种语言版本。如各译本之间存在差异，以英文版本为准。</p>
+      <h2>1. 开发者与联系方式</h2>
+      <p>开发者（本应用本身的数据控制者）：Gotoro，捷克布拉格。联系邮箱：<a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>。</p>
+      <h2>2. 数据与音频处理</h2>
+      <p>通话实时字幕（“本应用”）是一款面向听障人士的辅助语音转文字工具。开发者不会存储您的通话、通话音频或转写文本，也不运营任何接收这些数据的服务器。本应用不会向开发者发送您的联系人或通话记录。转写期间，实时音频会通过 TLS/WSS 加密，直接从您的设备传输到 Deepgram 语音识别 API，并使用您自己的 API 密钥。音频仅用于生成字幕。</p>
+      <h2>3. Deepgram 与欧盟以外的数据传输</h2>
+      <p>Deepgram, Inc. 是一家美国公司，因此发送转写的音频会被传输到欧盟/欧洲经济区以外。Deepgram 在您自己的 Deepgram 账户下处理音频，并适用其自身的条款和隐私政策：<a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>。本应用在每次请求中都会发送 Deepgram 的数据保留退出参数（mip_opt_out=true）。据 Deepgram 称，此类请求的音频和转写文本仅在处理请求所需的时间内保留，不会用于训练 Deepgram 的模型。开发者无法访问您的 Deepgram 账户及其中存储的数据。</p>
+      <h2>4. 权限与本地存储</h2>
+      <ul>
+        <li><strong>麦克风：</strong>仅在转写进行时采集通话音频（通过免提）以生成实时字幕。</li>
+        <li><strong>电话状态：</strong>检测通话的开始和结束，以便字幕自动开始和停止。</li>
+        <li><strong>电话通话：</strong>仅在您点击“挂断”时用于结束通话。</li>
+        <li><strong>联系人（可选）：</strong>仅在您的设备上用于显示您选择拨打的联系人的姓名和号码。联系人绝不会被上传或分享。</li>
+        <li><strong>通知：</strong>在转写进行时显示通知。</li>
+        <li><strong>无障碍服务：</strong>为听障人士提供的辅助功能。在电话通话期间，它会在通话开始时打开一次字幕界面，并在通话期间保持转写和麦克风音频采集运行。它不会读取或存储屏幕内容、短信、通话记录或其他应用的内容。</li>
+        <li><strong>本地设置：</strong>API 密钥和偏好设置仅保存在您的设备上，直到您删除它们或卸载本应用。字幕仅在当前会话期间保存在应用内存中；本应用不保存转写历史记录。</li>
+        <li><strong>意见反馈：</strong>如果您点击“发送反馈”，将打开您自己的邮件应用，并预先填写一封发给开发者的邮件，其中包含应用版本、设备型号和 Android 版本。除非您亲自发送邮件，否则不会发送任何内容。这些信息仅用于回复您和改进应用。</li>
+      </ul>
+      <h2>5. 您的责任</h2>
+      <p>您应合法使用本应用。根据所在国家或地区，转写通话可能需要取得对方的同意。如法律要求，请告知通话对方。</p>
+      <h2>6. 您的权利（GDPR）</h2>
+      <p>开发者不保存您的通话音频或转写文本。根据 GDPR，您享有访问、更正、删除、限制处理、反对和数据可携带的权利。涉及 Deepgram 处理的数据的请求请发送给 Deepgram，其他请求请发送至上述联系邮箱。您也可以向数据保护监管机构投诉（在捷克为 Úřad pro ochranu osobních údajů，www.uoou.cz）。</p>
+      <h2>7. 儿童</h2>
+      <p>本应用不面向 16 岁以下儿童，开发者不会有意收集其数据。</p>
+      <h2>8. 兼容性</h2>
+      <p>对普通电话的完整自动转写（包括自动开启免提）专为华为设备（EMUI / HarmonyOS）设计。在部分运行较新 Android 版本的手机上，可能需要手动开启免提。</p>
+      <h2>9. Deepgram 额度</h2>
+      <p>Deepgram 赠送的 200 美元初始额度（无需绑定银行卡）可用于数百小时实时转写。额度用完后，除非您在 Deepgram 账户中添加付款方式，否则转写会停止。没有月租：按量付费模式下仅按实际转写的音频计费。</p>
+      <p class="back2"><a href="./" class="home">← 返回主页</a></p>
+    </article>
+    <article data-l="es" lang="es">
+      <h1>Política de privacidad</h1>
+      <p class="eff">Fecha de entrada en vigor: 18 de diciembre de 2026</p>
+      <p class="tl">Esta política está disponible en 9 idiomas. Si las traducciones difieren, prevalece la versión en inglés.</p>
+      <h2>1. Desarrollador y contacto</h2>
+      <p>Desarrollador (responsable del tratamiento de la propia App): Gotoro, Praga, Chequia. Contacto: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>.</p>
+      <h2>2. Tratamiento de datos y audio</h2>
+      <p>Live Call Captions («la App») es una herramienta de apoyo de voz a texto para personas sordas y con problemas de audición. El desarrollador no almacena tus llamadas, su audio ni las transcripciones, y no gestiona ningún servidor que los reciba. La App no envía tus contactos ni tu historial de llamadas al desarrollador. Durante la transcripción, el audio en directo se transmite cifrado (TLS/WSS) directamente desde tu dispositivo a la API de reconocimiento de voz de Deepgram con tu propia clave API. El audio se usa solo para generar subtítulos.</p>
+      <h2>3. Deepgram y transferencias fuera de la UE</h2>
+      <p>Deepgram, Inc. es una empresa de Estados Unidos, por lo que el audio enviado para transcribir se transfiere fuera de la UE/EEE. Deepgram trata el audio en tu propia cuenta de Deepgram y se rige por sus propios términos y política de privacidad: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>. La App envía en cada solicitud el parámetro de Deepgram para excluirse de la retención de datos (mip_opt_out=true). Según Deepgram, el audio y las transcripciones de esas solicitudes solo se conservan el tiempo necesario para procesarlas y no se usan para entrenar sus modelos. El desarrollador no tiene acceso a tu cuenta de Deepgram ni a los datos guardados en ella.</p>
+      <h2>4. Permisos y almacenamiento local</h2>
+      <ul>
+        <li><strong>Micrófono:</strong> capta el audio de la llamada (con el altavoz) para los subtítulos en directo, solo mientras la transcripción está activa.</li>
+        <li><strong>Estado del teléfono:</strong> detecta el inicio y el fin de una llamada para que los subtítulos se inicien y se detengan solos.</li>
+        <li><strong>Llamadas telefónicas:</strong> solo se usa para colgar cuando tocas Colgar.</li>
+        <li><strong>Contactos (opcional):</strong> solo se usan en tu dispositivo para mostrar el nombre y el número del contacto que eliges para llamar. Los contactos nunca se suben ni se comparten.</li>
+        <li><strong>Notificaciones:</strong> muestra una notificación mientras la transcripción está activa.</li>
+        <li><strong>Servicio de accesibilidad:</strong> una ayuda para personas sordas y con problemas de audición. Durante una llamada abre una vez la pantalla de subtítulos al inicio de la llamada y mantiene activas la transcripción y la captura de audio del micrófono durante la llamada. No lee ni guarda el contenido de la pantalla, los SMS, el historial de llamadas ni el contenido de otras apps.</li>
+        <li><strong>Ajustes locales:</strong> tu clave API y tus preferencias se guardan solo en tu dispositivo hasta que las borres o desinstales la App. Los subtítulos se mantienen en la memoria de la App solo durante la sesión actual; la App no guarda un historial de transcripciones.</li>
+        <li><strong>Opiniones:</strong> si tocas «Enviar opinión», se abre tu propia app de correo con un mensaje prellenado al desarrollador que incluye la versión de la App, el modelo del dispositivo y la versión de Android. No se envía nada a menos que tú envíes el correo. Solo se usa para responderte y mejorar la App.</li>
+      </ul>
+      <h2>5. Tu responsabilidad</h2>
+      <p>Eres responsable de usar la App de forma legal. Según el país, transcribir una llamada puede requerir el consentimiento de la otra persona. Infórmale cuando la ley lo exija.</p>
+      <h2>6. Tus derechos (RGPD)</h2>
+      <p>El desarrollador no guarda el audio de tus llamadas ni sus transcripciones. Según el RGPD tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad de los datos. Las solicitudes sobre datos tratados por Deepgram deben dirigirse a Deepgram; cualquier otra, al contacto indicado arriba. También puedes presentar una reclamación ante una autoridad de protección de datos (en Chequia: Úřad pro ochranu osobních údajů, www.uoou.cz).</p>
+      <h2>7. Menores</h2>
+      <p>La App no está dirigida a menores de 16 años y el desarrollador no recopila conscientemente sus datos.</p>
+      <h2>8. Compatibilidad</h2>
+      <p>La transcripción totalmente automática de llamadas normales, con activación automática del altavoz, está pensada para dispositivos Huawei (EMUI / HarmonyOS). En algunos teléfonos con versiones recientes de Android puede que tengas que activar el altavoz manualmente.</p>
+      <h2>9. Crédito de Deepgram</h2>
+      <p>El crédito inicial de Deepgram de 200 $ (sin tarjeta) cubre cientos de horas de transcripción en directo. Cuando se agota, la transcripción se detiene salvo que añadas un método de pago en tu cuenta de Deepgram. No hay cuota mensual: con pago por uso solo pagas el audio que realmente transcribes.</p>
+      <p class="back2"><a href="./" class="home">← Volver a la página principal</a></p>
+    </article>
+    <article data-l="id" lang="id">
+      <h1>Kebijakan Privasi</h1>
+      <p class="eff">Tanggal berlaku: 18 Desember 2026</p>
+      <p class="tl">Kebijakan ini tersedia dalam 9 bahasa. Jika terjemahan berbeda, versi bahasa Inggris yang berlaku.</p>
+      <h2>1. Pengembang dan kontak</h2>
+      <p>Pengembang (pengendali data untuk Aplikasi itu sendiri): Gotoro, Praha, Ceko. Kontak: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>.</p>
+      <h2>2. Pemrosesan data dan audio</h2>
+      <p>Live Call Captions ("Aplikasi") adalah alat bantu ucapan-ke-teks untuk tunarungu dan orang dengan gangguan pendengaran. Pengembang tidak menyimpan panggilan, audio panggilan, atau transkrip Anda dan tidak menjalankan server apa pun yang menerimanya. Aplikasi tidak mengirim kontak atau riwayat panggilan Anda kepada pengembang. Selama transkripsi berjalan, audio langsung dikirim terenkripsi (TLS/WSS) langsung dari perangkat Anda ke API pengenalan suara Deepgram menggunakan kunci API Anda sendiri. Audio hanya digunakan untuk membuat teks.</p>
+      <h2>3. Deepgram dan transfer ke luar UE</h2>
+      <p>Deepgram, Inc. adalah perusahaan di Amerika Serikat, sehingga audio yang dikirim untuk transkripsi ditransfer ke luar UE/EEA. Deepgram memproses audio di bawah akun Deepgram Anda sendiri dan tunduk pada ketentuan serta kebijakan privasinya: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>. Aplikasi mengirim parameter penolakan penyimpanan data Deepgram (mip_opt_out=true) pada setiap permintaan. Menurut Deepgram, audio dan transkrip dari permintaan tersebut hanya disimpan selama diperlukan untuk memprosesnya dan tidak digunakan untuk melatih model Deepgram. Pengembang tidak memiliki akses ke akun Deepgram Anda atau data yang tersimpan di sana.</p>
+      <h2>4. Izin dan penyimpanan lokal</h2>
+      <ul>
+        <li><strong>Mikrofon:</strong> menangkap audio panggilan (melalui pengeras suara) untuk teks langsung, hanya selama transkripsi berjalan.</li>
+        <li><strong>Status telepon:</strong> mendeteksi awal dan akhir panggilan agar teks dapat dimulai dan berhenti otomatis.</li>
+        <li><strong>Panggilan telepon:</strong> hanya digunakan untuk mengakhiri panggilan saat Anda mengetuk Akhiri panggilan.</li>
+        <li><strong>Kontak (opsional):</strong> hanya digunakan di perangkat Anda untuk menampilkan nama dan nomor kontak yang Anda pilih untuk dipanggil. Kontak tidak pernah diunggah atau dibagikan.</li>
+        <li><strong>Notifikasi:</strong> menampilkan notifikasi selama transkripsi berjalan.</li>
+        <li><strong>Layanan aksesibilitas:</strong> alat bantu untuk tunarungu dan orang dengan gangguan pendengaran. Selama panggilan telepon, layanan ini membuka layar teks satu kali saat panggilan dimulai dan menjaga transkripsi serta perekaman audio mikrofon tetap berjalan selama panggilan. Layanan ini tidak membaca atau menyimpan isi layar, pesan SMS, riwayat panggilan, atau isi aplikasi lain.</li>
+        <li><strong>Pengaturan lokal:</strong> kunci API dan preferensi Anda hanya disimpan di perangkat sampai Anda menghapusnya atau mencopot Aplikasi. Teks hanya disimpan di memori Aplikasi selama sesi saat ini; Aplikasi tidak menyimpan riwayat transkrip.</li>
+        <li><strong>Masukan:</strong> jika Anda mengetuk "Kirim masukan", aplikasi email Anda sendiri akan terbuka dengan pesan terisi untuk pengembang yang berisi versi Aplikasi, model perangkat, dan versi Android. Tidak ada yang terkirim kecuali Anda sendiri mengirim email tersebut. Informasi ini hanya digunakan untuk membalas Anda dan meningkatkan Aplikasi.</li>
+      </ul>
+      <h2>5. Tanggung jawab Anda</h2>
+      <p>Anda bertanggung jawab menggunakan Aplikasi secara sah. Tergantung negaranya, mentranskripsi panggilan dapat memerlukan persetujuan pihak lain. Beri tahu pihak lain jika hukum mewajibkannya.</p>
+      <h2>6. Hak Anda (GDPR)</h2>
+      <p>Pengembang tidak menyimpan audio panggilan atau transkrip Anda. Berdasarkan GDPR, Anda berhak atas akses, perbaikan, penghapusan, pembatasan pemrosesan, keberatan, dan portabilitas data. Permintaan terkait data yang diproses Deepgram harus dikirim ke Deepgram; permintaan lain ke kontak di atas. Anda juga dapat mengajukan keluhan kepada otoritas perlindungan data (di Ceko: Úřad pro ochranu osobních údajů, www.uoou.cz).</p>
+      <h2>7. Anak-anak</h2>
+      <p>Aplikasi tidak ditujukan untuk anak di bawah 16 tahun dan pengembang tidak dengan sengaja mengumpulkan data mereka.</p>
+      <h2>8. Kompatibilitas</h2>
+      <p>Transkripsi panggilan biasa yang sepenuhnya otomatis, termasuk pengeras suara otomatis, dirancang untuk perangkat Huawei (EMUI / HarmonyOS). Di beberapa ponsel dengan Android yang lebih baru, Anda mungkin perlu menyalakan pengeras suara secara manual.</p>
+      <h2>9. Kredit Deepgram</h2>
+      <p>Kredit awal Deepgram sebesar $200 (tanpa kartu kredit) cukup untuk ratusan jam transkripsi langsung. Setelah habis, transkripsi berhenti kecuali Anda menambahkan metode pembayaran di akun Deepgram. Tidak ada biaya bulanan: dengan bayar sesuai pemakaian, Anda hanya membayar audio yang benar-benar ditranskripsi.</p>
+      <p class="back2"><a href="./" class="home">← Kembali ke beranda</a></p>
+    </article>
+    <article data-l="ms" lang="ms">
+      <h1>Dasar Privasi</h1>
+      <p class="eff">Tarikh berkuat kuasa: 18 Disember 2026</p>
+      <p class="tl">Dasar ini tersedia dalam 9 bahasa. Jika terjemahan berbeza, versi bahasa Inggeris terpakai.</p>
+      <h2>1. Pembangun dan hubungan</h2>
+      <p>Pembangun (pengawal data bagi Aplikasi itu sendiri): Gotoro, Prague, Czechia. Hubungi: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>.</p>
+      <h2>2. Pemprosesan data dan audio</h2>
+      <p>Live Call Captions ("Aplikasi") ialah alat bantuan pertuturan-ke-teks untuk golongan pekak dan kurang pendengaran. Pembangun tidak menyimpan panggilan, audio panggilan atau transkrip anda dan tidak mengendalikan sebarang pelayan yang menerimanya. Aplikasi tidak menghantar kenalan atau sejarah panggilan anda kepada pembangun. Semasa transkripsi berjalan, audio langsung dihantar secara tersulit (TLS/WSS) terus dari peranti anda ke API pengecaman pertuturan Deepgram menggunakan kunci API anda sendiri. Audio hanya digunakan untuk menjana sari kata.</p>
+      <h2>3. Deepgram dan pemindahan ke luar EU</h2>
+      <p>Deepgram, Inc. ialah syarikat di Amerika Syarikat, jadi audio yang dihantar untuk transkripsi dipindahkan ke luar EU/EEA. Deepgram memproses audio di bawah akaun Deepgram anda sendiri dan tertakluk kepada terma serta dasar privasinya sendiri: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>. Aplikasi menghantar parameter tarik diri daripada penyimpanan data Deepgram (mip_opt_out=true) bersama setiap permintaan. Menurut Deepgram, audio dan transkrip bagi permintaan tersebut hanya disimpan selama yang diperlukan untuk memprosesnya dan tidak digunakan untuk melatih model Deepgram. Pembangun tidak mempunyai akses kepada akaun Deepgram anda atau data yang disimpan di sana.</p>
+      <h2>4. Kebenaran dan storan setempat</h2>
+      <ul>
+        <li><strong>Mikrofon:</strong> menangkap audio panggilan (melalui pembesar suara) untuk sari kata langsung, hanya semasa transkripsi berjalan.</li>
+        <li><strong>Status telefon:</strong> mengesan permulaan dan penamatan panggilan supaya sari kata boleh bermula dan berhenti secara automatik.</li>
+        <li><strong>Panggilan telefon:</strong> digunakan hanya untuk menamatkan panggilan apabila anda mengetik Tamatkan panggilan.</li>
+        <li><strong>Kenalan (pilihan):</strong> digunakan hanya pada peranti anda untuk memaparkan nama dan nombor kenalan yang anda pilih untuk dihubungi. Kenalan tidak pernah dimuat naik atau dikongsi.</li>
+        <li><strong>Pemberitahuan:</strong> memaparkan pemberitahuan semasa transkripsi berjalan.</li>
+        <li><strong>Perkhidmatan kebolehcapaian:</strong> bantuan untuk golongan pekak dan kurang pendengaran. Semasa panggilan telefon, ia membuka skrin sari kata sekali pada permulaan panggilan dan memastikan transkripsi serta rakaman audio mikrofon terus berjalan sepanjang panggilan. Ia tidak membaca atau menyimpan kandungan skrin, mesej SMS, sejarah panggilan atau kandungan aplikasi lain.</li>
+        <li><strong>Tetapan setempat:</strong> kunci API dan pilihan anda disimpan hanya pada peranti sehingga anda memadamnya atau menyahpasang Aplikasi. Sari kata disimpan dalam memori Aplikasi hanya untuk sesi semasa; Aplikasi tidak menyimpan sejarah transkrip.</li>
+        <li><strong>Maklum balas:</strong> jika anda mengetik "Hantar maklum balas", aplikasi e-mel anda sendiri dibuka dengan mesej yang telah diisi kepada pembangun yang mengandungi versi Aplikasi, model peranti dan versi Android. Tiada apa yang dihantar melainkan anda sendiri menghantar e-mel itu. Ia digunakan hanya untuk membalas anda dan menambah baik Aplikasi.</li>
+      </ul>
+      <h2>5. Tanggungjawab anda</h2>
+      <p>Anda bertanggungjawab menggunakan Aplikasi secara sah. Bergantung pada negara, mentranskripsi panggilan mungkin memerlukan persetujuan pihak lain. Maklumkan pihak lain jika undang-undang memerlukannya.</p>
+      <h2>6. Hak anda (GDPR)</h2>
+      <p>Pembangun tidak menyimpan audio panggilan atau transkrip anda. Di bawah GDPR anda mempunyai hak akses, pembetulan, pemadaman, sekatan pemprosesan, bantahan dan kemudahalihan data. Permintaan berkaitan data yang diproses oleh Deepgram hendaklah dihantar kepada Deepgram; permintaan lain kepada hubungan di atas. Anda juga boleh membuat aduan kepada pihak berkuasa perlindungan data (di Czechia: Úřad pro ochranu osobních údajů, www.uoou.cz).</p>
+      <h2>7. Kanak-kanak</h2>
+      <p>Aplikasi ini tidak ditujukan untuk kanak-kanak di bawah 16 tahun dan pembangun tidak mengumpul data mereka dengan sengaja.</p>
+      <h2>8. Keserasian</h2>
+      <p>Transkripsi panggilan biasa yang automatik sepenuhnya, termasuk pembesar suara automatik, direka untuk peranti Huawei (EMUI / HarmonyOS). Pada sesetengah telefon dengan Android yang lebih baharu, anda mungkin perlu menghidupkan pembesar suara secara manual.</p>
+      <h2>9. Kredit Deepgram</h2>
+      <p>Kredit permulaan Deepgram sebanyak $200 (tanpa kad kredit) mencukupi untuk ratusan jam transkripsi langsung. Apabila habis, transkripsi berhenti melainkan anda menambah kaedah pembayaran dalam akaun Deepgram. Tiada yuran bulanan: dengan bayar ikut guna, anda hanya membayar audio yang benar-benar ditranskripsi.</p>
+      <p class="back2"><a href="./" class="home">← Kembali ke halaman utama</a></p>
+    </article>
+    <article data-l="ar" lang="ar" dir="rtl">
+      <h1>سياسة الخصوصية</h1>
+      <p class="eff">تاريخ السريان: 18 ديسمبر 2026</p>
+      <p class="tl">تتوفر هذه السياسة بتسع لغات. في حال وجود اختلاف بين الترجمات، تسري النسخة الإنجليزية.</p>
+      <h2>1. المطوّر وجهة الاتصال</h2>
+      <p>المطوّر (المتحكم في البيانات بالنسبة للتطبيق نفسه): Gotoro، براغ، التشيك. للتواصل: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>.</p>
+      <h2>2. معالجة البيانات والصوت</h2>
+      <p>Live Call Captions ("التطبيق") أداة مساعدة لتحويل الكلام إلى نص للصم وضعاف السمع. لا يخزّن المطوّر مكالماتك أو صوتها أو النصوص المكتوبة منها، ولا يشغّل أي خادم يستقبلها. لا يرسل التطبيق جهات اتصالك أو سجل مكالماتك إلى المطوّر. أثناء التحويل إلى نص، يُرسل الصوت المباشر مشفّرًا (TLS/WSS) مباشرة من جهازك إلى واجهة Deepgram للتعرّف على الكلام باستخدام مفتاح API الخاص بك. يُستخدم الصوت فقط لإنشاء النص.</p>
+      <h2>3. Deepgram والنقل خارج الاتحاد الأوروبي</h2>
+      <p>Deepgram, Inc. شركة في الولايات المتحدة، لذلك يُنقل الصوت المرسل للتحويل إلى نص خارج الاتحاد الأوروبي/المنطقة الاقتصادية الأوروبية. تعالج Deepgram الصوت ضمن حسابك الخاص لديها وتخضع لشروطها وسياسة الخصوصية الخاصة بها: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>. يرسل التطبيق مع كل طلب معامل Deepgram لإلغاء الاحتفاظ بالبيانات (mip_opt_out=true). ووفقًا لـ Deepgram، لا يُحتفظ بصوت هذه الطلبات ونصوصها إلا للمدة اللازمة لمعالجتها، ولا تُستخدم لتدريب نماذج Deepgram. لا يملك المطوّر أي وصول إلى حسابك في Deepgram أو إلى البيانات المخزنة فيه.</p>
+      <h2>4. الأذونات والتخزين المحلي</h2>
+      <ul>
+        <li><strong>الميكروفون:</strong> يلتقط صوت المكالمة (عبر مكبر الصوت) لعرض النص المباشر، فقط أثناء تشغيل التحويل إلى نص.</li>
+        <li><strong>حالة الهاتف:</strong> يكتشف بدء المكالمة وانتهاءها كي يبدأ النص ويتوقف تلقائيًا.</li>
+        <li><strong>المكالمات الهاتفية:</strong> يُستخدم فقط لإنهاء المكالمة عندما تضغط على إنهاء المكالمة.</li>
+        <li><strong>جهات الاتصال (اختياري):</strong> تُستخدم على جهازك فقط لعرض اسم ورقم جهة الاتصال التي تختارها للاتصال. لا تُرفع جهات الاتصال ولا تُشارك أبدًا.</li>
+        <li><strong>الإشعارات:</strong> يعرض إشعارًا أثناء تشغيل التحويل إلى نص.</li>
+        <li><strong>خدمة إمكانية الوصول:</strong> أداة مساعدة للصم وضعاف السمع. أثناء المكالمة الهاتفية تفتح شاشة النص مرة واحدة عند بدء المكالمة، وتُبقي التحويل إلى نص والتقاط صوت الميكروفون قيد التشغيل طوال المكالمة. لا تقرأ ولا تخزّن محتوى الشاشة أو الرسائل النصية القصيرة أو سجل المكالمات أو محتوى التطبيقات الأخرى.</li>
+        <li><strong>الإعدادات المحلية:</strong> يُحفظ مفتاح API وتفضيلاتك على جهازك فقط حتى تحذفها أو تزيل التطبيق. يبقى النص في ذاكرة التطبيق خلال الجلسة الحالية فقط؛ ولا يحتفظ التطبيق بسجل للنصوص.</li>
+        <li><strong>الملاحظات:</strong> إذا ضغطت على "إرسال ملاحظات"، يُفتح تطبيق البريد الخاص بك برسالة معبأة مسبقًا إلى المطوّر تتضمن إصدار التطبيق وطراز الجهاز وإصدار أندرويد. لا يُرسل شيء ما لم ترسل البريد بنفسك. تُستخدم فقط للرد عليك وتحسين التطبيق.</li>
+      </ul>
+      <h2>5. مسؤوليتك</h2>
+      <p>أنت مسؤول عن استخدام التطبيق بشكل قانوني. بحسب البلد، قد يتطلب تحويل المكالمة إلى نص موافقة الطرف الآخر. أبلغ الطرف الآخر حيثما يقتضي القانون ذلك.</p>
+      <h2>6. حقوقك (اللائحة العامة لحماية البيانات GDPR)</h2>
+      <p>لا يحتفظ المطوّر بصوت مكالماتك أو نصوصها. بموجب اللائحة العامة لحماية البيانات يحق لك الوصول إلى البيانات وتصحيحها ومحوها وتقييد معالجتها والاعتراض عليها ونقلها. ينبغي توجيه الطلبات المتعلقة بالبيانات التي تعالجها Deepgram إلى Deepgram، وأي طلب آخر إلى جهة الاتصال أعلاه. يمكنك أيضًا تقديم شكوى إلى هيئة حماية البيانات (في التشيك: Úřad pro ochranu osobních údajů، www.uoou.cz).</p>
+      <h2>7. الأطفال</h2>
+      <p>التطبيق غير موجّه للأطفال دون سن 16 عامًا، ولا يجمع المطوّر بياناتهم عن علم.</p>
+      <h2>8. التوافق</h2>
+      <p>التحويل التلقائي الكامل للمكالمات العادية إلى نص، بما في ذلك تشغيل مكبر الصوت تلقائيًا، مصمم لأجهزة Huawei (EMUI / HarmonyOS). على بعض الهواتف ذات إصدارات أندرويد الأحدث قد تحتاج إلى تشغيل مكبر الصوت يدويًا.</p>
+      <h2>9. رصيد Deepgram</h2>
+      <p>يكفي رصيد Deepgram المجاني البالغ 200 دولار (دون بطاقة ائتمان) لمئات الساعات من التحويل المباشر إلى نص. عند نفاده يتوقف التحويل إلى نص ما لم تُضف وسيلة دفع في حسابك على Deepgram. لا توجد رسوم شهرية: في نظام الدفع حسب الاستخدام تدفع فقط مقابل الصوت الذي يتم تحويله فعلًا.</p>
+      <p class="back2"><a href="./" class="home">← العودة إلى الصفحة الرئيسية</a></p>
+    </article>
+    <article data-l="th" lang="th">
+      <h1>นโยบายความเป็นส่วนตัว</h1>
+      <p class="eff">วันที่มีผลบังคับใช้: 18 ธันวาคม 2026</p>
+      <p class="tl">นโยบายนี้มีให้บริการ 9 ภาษา หากคำแปลแตกต่างกัน ให้ถือฉบับภาษาอังกฤษเป็นหลัก</p>
+      <h2>1. ผู้พัฒนาและช่องทางติดต่อ</h2>
+      <p>ผู้พัฒนา (ผู้ควบคุมข้อมูลสำหรับตัวแอป): Gotoro, ปราก, สาธารณรัฐเช็ก ติดต่อ: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a></p>
+      <h2>2. การประมวลผลข้อมูลและเสียง</h2>
+      <p>Live Call Captions ("แอป") เป็นเครื่องมือช่วยแปลงเสียงพูดเป็นข้อความสำหรับผู้พิการทางการได้ยินและผู้มีปัญหาการได้ยิน ผู้พัฒนาไม่จัดเก็บการโทร เสียงการโทร หรือข้อความถอดความของคุณ และไม่ได้ใช้เซิร์ฟเวอร์ใดที่รับข้อมูลเหล่านี้ แอปไม่ส่งรายชื่อติดต่อหรือประวัติการโทรของคุณให้ผู้พัฒนา ระหว่างการถอดความ เสียงสดจะถูกส่งแบบเข้ารหัส (TLS/WSS) จากอุปกรณ์ของคุณไปยัง API รู้จำเสียงของ Deepgram โดยตรงด้วยคีย์ API ของคุณเอง เสียงใช้เพื่อสร้างคำบรรยายเท่านั้น</p>
+      <h2>3. Deepgram และการโอนข้อมูลออกนอกสหภาพยุโรป</h2>
+      <p>Deepgram, Inc. เป็นบริษัทในสหรัฐอเมริกา เสียงที่ส่งไปถอดความจึงถูกโอนออกนอก EU/EEA Deepgram ประมวลผลเสียงภายใต้บัญชี Deepgram ของคุณเอง และอยู่ภายใต้ข้อกำหนดและนโยบายความเป็นส่วนตัวของตนเอง: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a> แอปส่งพารามิเตอร์ไม่ให้ Deepgram เก็บข้อมูล (mip_opt_out=true) ไปกับทุกคำขอ ตามที่ Deepgram ระบุ เสียงและข้อความถอดความของคำขอดังกล่าวจะเก็บไว้เท่าที่จำเป็นต่อการประมวลผลเท่านั้น และไม่ถูกใช้ฝึกโมเดลของ Deepgram ผู้พัฒนาไม่มีสิทธิ์เข้าถึงบัญชี Deepgram ของคุณหรือข้อมูลที่เก็บอยู่ในนั้น</p>
+      <h2>4. สิทธิ์การเข้าถึงและการจัดเก็บในเครื่อง</h2>
+      <ul>
+        <li><strong>ไมโครโฟน:</strong> รับเสียงการโทร (ผ่านลำโพง) เพื่อแสดงคำบรรยายสด เฉพาะขณะที่การถอดความทำงานอยู่</li>
+        <li><strong>สถานะโทรศัพท์:</strong> ตรวจจับการเริ่มและสิ้นสุดการโทร เพื่อให้คำบรรยายเริ่มและหยุดได้เอง</li>
+        <li><strong>การโทร:</strong> ใช้เพื่อวางสายเมื่อคุณแตะวางสายเท่านั้น</li>
+        <li><strong>รายชื่อติดต่อ (ไม่บังคับ):</strong> ใช้บนอุปกรณ์ของคุณเท่านั้น เพื่อแสดงชื่อและหมายเลขของรายชื่อที่คุณเลือกโทร ไม่มีการอัปโหลดหรือแชร์รายชื่อ</li>
+        <li><strong>การแจ้งเตือน:</strong> แสดงการแจ้งเตือนขณะที่การถอดความทำงาน</li>
+        <li><strong>บริการการช่วยการเข้าถึง:</strong> เครื่องมือช่วยสำหรับผู้พิการทางการได้ยินและผู้มีปัญหาการได้ยิน ระหว่างการโทร บริการจะเปิดหน้าจอคำบรรยายหนึ่งครั้งเมื่อเริ่มสาย และทำให้การถอดความและการรับเสียงจากไมโครโฟนทำงานต่อเนื่องตลอดการโทร บริการไม่อ่านหรือจัดเก็บเนื้อหาบนหน้าจอ ข้อความ SMS ประวัติการโทร หรือเนื้อหาของแอปอื่น</li>
+        <li><strong>การตั้งค่าในเครื่อง:</strong> คีย์ API และการตั้งค่าของคุณเก็บไว้ในอุปกรณ์เท่านั้น จนกว่าคุณจะลบหรือถอนการติดตั้งแอป คำบรรยายอยู่ในหน่วยความจำของแอปเฉพาะช่วงการใช้งานปัจจุบัน แอปไม่เก็บประวัติข้อความถอดความ</li>
+        <li><strong>ความคิดเห็น:</strong> หากคุณแตะ "ส่งความคิดเห็น" แอปอีเมลของคุณเองจะเปิดขึ้นพร้อมข้อความที่กรอกไว้ถึงผู้พัฒนา ซึ่งมีเวอร์ชันแอป รุ่นอุปกรณ์ และเวอร์ชัน Android จะไม่มีการส่งสิ่งใดจนกว่าคุณจะส่งอีเมลเอง ข้อมูลนี้ใช้เพื่อตอบกลับคุณและปรับปรุงแอปเท่านั้น</li>
+      </ul>
+      <h2>5. ความรับผิดชอบของคุณ</h2>
+      <p>คุณมีหน้าที่ใช้แอปอย่างถูกกฎหมาย ในบางประเทศ การถอดความการโทรอาจต้องได้รับความยินยอมจากอีกฝ่าย โปรดแจ้งอีกฝ่ายเมื่อกฎหมายกำหนด</p>
+      <h2>6. สิทธิของคุณ (GDPR)</h2>
+      <p>ผู้พัฒนาไม่เก็บเสียงการโทรหรือข้อความถอดความของคุณ ตาม GDPR คุณมีสิทธิในการเข้าถึง แก้ไข ลบ จำกัดการประมวลผล คัดค้าน และโอนย้ายข้อมูล คำขอเกี่ยวกับข้อมูลที่ Deepgram ประมวลผลให้ส่งถึง Deepgram คำขออื่นให้ส่งถึงช่องทางติดต่อข้างต้น คุณยังสามารถยื่นเรื่องร้องเรียนต่อหน่วยงานคุ้มครองข้อมูล (ในสาธารณรัฐเช็ก: Úřad pro ochranu osobních údajů, www.uoou.cz)</p>
+      <h2>7. เด็ก</h2>
+      <p>แอปนี้ไม่ได้มีไว้สำหรับเด็กอายุต่ำกว่า 16 ปี และผู้พัฒนาไม่ได้เก็บข้อมูลของเด็กโดยเจตนา</p>
+      <h2>8. ความเข้ากันได้</h2>
+      <p>การถอดความการโทรปกติแบบอัตโนมัติเต็มรูปแบบ รวมถึงการเปิดลำโพงอัตโนมัติ ออกแบบมาสำหรับอุปกรณ์ Huawei (EMUI / HarmonyOS) ในโทรศัพท์บางรุ่นที่ใช้ Android รุ่นใหม่ คุณอาจต้องเปิดลำโพงเอง</p>
+      <h2>9. เครดิต Deepgram</h2>
+      <p>เครดิตเริ่มต้นของ Deepgram มูลค่า $200 (ไม่ต้องใช้บัตรเครดิต) ใช้ถอดความสดได้หลายร้อยชั่วโมง เมื่อเครดิตหมด การถอดความจะหยุดลง เว้นแต่คุณเพิ่มวิธีชำระเงินในบัญชี Deepgram ไม่มีค่าบริการรายเดือน: แบบจ่ายตามการใช้งาน คุณจ่ายเฉพาะเสียงที่ถอดความจริงเท่านั้น</p>
+      <p class="back2"><a href="./" class="home">← กลับไปหน้าหลัก</a></p>
+    </article>
+    <article data-l="tr" lang="tr">
+      <h1>Gizlilik Politikası</h1>
+      <p class="eff">Yürürlük tarihi: 18 Aralık 2026</p>
+      <p class="tl">Bu politika 9 dilde sunulmaktadır. Çeviriler arasında farklılık olması halinde İngilizce sürüm geçerlidir.</p>
+      <h2>1. Geliştirici ve iletişim</h2>
+      <p>Geliştirici (Uygulamanın kendisi için veri sorumlusu): Gotoro, Prag, Çekya. İletişim: <a href="mailto:dekarivan74@gmail.com">dekarivan74@gmail.com</a>.</p>
+      <h2>2. Veri ve ses işleme</h2>
+      <p>Live Call Captions ("Uygulama"), işitme engelliler ve az işitenler için konuşmayı metne dönüştüren yardımcı bir araçtır. Geliştirici görüşmelerinizi, görüşme sesini veya metin dökümlerini saklamaz ve bunları alan herhangi bir sunucu işletmez. Uygulama kişilerinizi veya arama geçmişinizi geliştiriciye göndermez. Yazıya dökme sırasında canlı ses, kendi API anahtarınızla şifreli olarak (TLS/WSS) doğrudan cihazınızdan Deepgram konuşma tanıma API'sine iletilir. Ses yalnızca altyazı oluşturmak için kullanılır.</p>
+      <h2>3. Deepgram ve AB dışına aktarım</h2>
+      <p>Deepgram, Inc. Amerika Birleşik Devletleri'nde bir şirkettir; bu nedenle yazıya dökülmek üzere gönderilen ses AB/AEA dışına aktarılır. Deepgram sesi kendi Deepgram hesabınız altında işler ve kendi koşullarına ve gizlilik politikasına tabidir: <a href="https://deepgram.com/privacy" rel="noopener">https://deepgram.com/privacy</a>. Uygulama her istekle birlikte Deepgram'ın veri saklamayı reddetme parametresini (mip_opt_out=true) gönderir. Deepgram'a göre bu isteklerin sesi ve metin dökümleri yalnızca işlenmeleri için gereken süre boyunca tutulur ve Deepgram modellerini eğitmek için kullanılmaz. Geliştiricinin Deepgram hesabınıza veya orada saklanan verilere erişimi yoktur.</p>
+      <h2>4. İzinler ve yerel depolama</h2>
+      <ul>
+        <li><strong>Mikrofon:</strong> canlı altyazı için görüşme sesini (hoparlör üzerinden) yalnızca yazıya dökme çalışırken alır.</li>
+        <li><strong>Telefon durumu:</strong> altyazının otomatik başlayıp durabilmesi için görüşmenin başladığını ve bittiğini algılar.</li>
+        <li><strong>Telefon aramaları:</strong> yalnızca Görüşmeyi bitir'e dokunduğunuzda görüşmeyi sonlandırmak için kullanılır.</li>
+        <li><strong>Kişiler (isteğe bağlı):</strong> yalnızca cihazınızda, aramak için seçtiğiniz kişinin adını ve numarasını göstermek için kullanılır. Kişiler hiçbir zaman yüklenmez veya paylaşılmaz.</li>
+        <li><strong>Bildirimler:</strong> yazıya dökme çalışırken bir bildirim gösterir.</li>
+        <li><strong>Erişilebilirlik hizmeti:</strong> işitme engelliler ve az işitenler için bir yardımcıdır. Telefon görüşmesi sırasında, görüşmenin başında altyazı ekranını bir kez açar ve görüşme boyunca yazıya dökmeyi ve mikrofon ses kaydını çalışır durumda tutar. Ekran içeriğini, SMS mesajlarını, arama geçmişini veya diğer uygulamaların içeriğini okumaz ve saklamaz.</li>
+        <li><strong>Yerel ayarlar:</strong> API anahtarınız ve tercihleriniz, siz silene veya Uygulamayı kaldırana kadar yalnızca cihazınızda saklanır. Altyazılar yalnızca geçerli oturum boyunca Uygulama belleğinde tutulur; Uygulama metin dökümü geçmişi tutmaz.</li>
+        <li><strong>Geri bildirim:</strong> "Görüş gönder"e dokunursanız, kendi e-posta uygulamanız geliştiriciye yönelik; Uygulama sürümünü, cihaz modelini ve Android sürümünü içeren önceden doldurulmuş bir mesajla açılır. E-postayı siz göndermedikçe hiçbir şey gönderilmez. Yalnızca size yanıt vermek ve Uygulamayı geliştirmek için kullanılır.</li>
+      </ul>
+      <h2>5. Sorumluluğunuz</h2>
+      <p>Uygulamayı yasalara uygun kullanmaktan siz sorumlusunuz. Ülkeye bağlı olarak bir görüşmeyi yazıya dökmek karşı tarafın onayını gerektirebilir. Yasa gerektiriyorsa karşı tarafı bilgilendirin.</p>
+      <h2>6. Haklarınız (GDPR)</h2>
+      <p>Geliştirici görüşme seslerinizi veya metin dökümlerinizi tutmaz. GDPR kapsamında erişim, düzeltme, silme, işlemeyi kısıtlama, itiraz ve veri taşınabilirliği haklarına sahipsiniz. Deepgram tarafından işlenen verilerle ilgili talepler Deepgram'a, diğer tüm talepler yukarıdaki iletişim adresine gönderilmelidir. Ayrıca bir veri koruma otoritesine şikâyette bulunabilirsiniz (Çekya'da: Úřad pro ochranu osobních údajů, www.uoou.cz).</p>
+      <h2>7. Çocuklar</h2>
+      <p>Uygulama 16 yaşından küçük çocuklara yönelik değildir ve geliştirici onlardan bilerek veri toplamaz.</p>
+      <h2>8. Uyumluluk</h2>
+      <p>Otomatik hoparlör dahil normal telefon görüşmelerinin tamamen otomatik olarak yazıya dökülmesi Huawei cihazları (EMUI / HarmonyOS) için tasarlanmıştır. Daha yeni Android sürümlü bazı telefonlarda hoparlörü elle açmanız gerekebilir.</p>
+      <h2>9. Deepgram kredisi</h2>
+      <p>200 $ tutarındaki Deepgram başlangıç kredisi (kredi kartı gerekmez) yüzlerce saatlik canlı yazıya dökmeye yeter. Kredi bitince, Deepgram hesabınıza bir ödeme yöntemi eklemediğiniz sürece yazıya dökme durur. Aylık ücret yoktur: kullandıkça öde modelinde yalnızca gerçekten yazıya dökülen ses için ödeme yaparsınız.</p>
+      <p class="back2"><a href="./" class="home">← Ana sayfaya dön</a></p>
+    </article>
+</main>
+<footer>© 2026 Live Call Captions · Gotoro</footer>
+<script>
+// Výchozí jazyk zásad je angličtina (kvůli kontrole AppGallery). Jiný jazyk jen přes ?lang=xx nebo přepínač.
+const UI = {"en": {"name": "English", "ui_title": "Privacy Policy", "ui_back": "Back to home page", "ui_aplus": "Larger text", "ui_lang": "Language"}, "cs": {"name": "Čeština", "ui_title": "Zásady ochrany osobních údajů", "ui_back": "Zpět na hlavní stránku", "ui_aplus": "Větší písmo", "ui_lang": "Jazyk"}, "zh": {"name": "中文", "ui_title": "隐私政策", "ui_back": "返回主页", "ui_aplus": "放大文字", "ui_lang": "语言"}, "es": {"name": "Español", "ui_title": "Política de privacidad", "ui_back": "Volver a la página principal", "ui_aplus": "Texto más grande", "ui_lang": "Idioma"}, "id": {"name": "Bahasa Indonesia", "ui_title": "Kebijakan Privasi", "ui_back": "Kembali ke beranda", "ui_aplus": "Perbesar teks", "ui_lang": "Bahasa"}, "ms": {"name": "Bahasa Melayu", "ui_title": "Dasar Privasi", "ui_back": "Kembali ke halaman utama", "ui_aplus": "Besarkan teks", "ui_lang": "Bahasa"}, "ar": {"name": "العربية", "ui_title": "سياسة الخصوصية", "ui_back": "العودة إلى الصفحة الرئيسية", "ui_aplus": "تكبير النص", "ui_lang": "اللغة"}, "th": {"name": "ไทย", "ui_title": "นโยบายความเป็นส่วนตัว", "ui_back": "กลับไปหน้าหลัก", "ui_aplus": "ขยายตัวอักษร", "ui_lang": "ภาษา"}, "tr": {"name": "Türkçe", "ui_title": "Gizlilik Politikası", "ui_back": "Ana sayfaya dön", "ui_aplus": "Yazıyı büyüt", "ui_lang": "Dil"}};
+const LANGS = Object.keys(UI);
+document.documentElement.classList.add("js");
+const sel = document.getElementById("lang");
+function setLang(l) {
+  if (!LANGS.includes(l)) l = "en";
+  const u = UI[l];
+  document.querySelectorAll("article").forEach(a => a.classList.toggle("on", a.dataset.l === l));
+  document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  document.title = u.ui_title + " – Live Call Captions";
+  document.getElementById("backtop").textContent = (l === "ar" ? "→ " : "← ") + u.ui_back;
+  document.querySelectorAll("a.home").forEach(a => a.href = l === "en" ? "./" : "./?lang=" + l);
+  const ap = document.getElementById("aplus"); ap.setAttribute("aria-label", u.ui_aplus); ap.title = u.ui_aplus;
+  sel.setAttribute("aria-label", u.ui_lang);
+  sel.value = l;
+  document.getElementById("langcode").textContent = l.toUpperCase();
+  const url = new URL(location.href);
+  if (l === "en") url.searchParams.delete("lang"); else url.searchParams.set("lang", l);
+  history.replaceState(null, "", url);
+}
+sel.addEventListener("change", () => setLang(sel.value));
+setLang(new URLSearchParams(location.search).get("lang") || "en");
+// A+ sdílí nastavení s hlavní stránkou
+const ap = document.getElementById("aplus");
+function setScale(s) {
+  document.documentElement.dataset.scale = s;
+  ap.setAttribute("aria-pressed", s > 0 ? "true" : "false");
+  ap.textContent = s === 2 ? "A++" : "A+";
+  try { localStorage.setItem("scale", s); } catch (e) {}
+}
+ap.addEventListener("click", () => setScale(((+document.documentElement.dataset.scale || 0) + 1) % 3));
+try { setScale(+localStorage.getItem("scale") || 0); } catch (e) { setScale(0); }
+</script>
 </body>
 </html>
